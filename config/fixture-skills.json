@@ -1,0 +1,10 @@
+[
+ {"id":"fixture.read","intent":"read","primitive":"read","target":{"role":"AXSlider","identifier":"qa.slider"},"post":{"kind":"read"}},
+ {"id":"fixture.update","intent":"update","primitive":"number","target":{"role":"AXSlider","identifier":"qa.slider"},"post":{"kind":"value"}},
+ {"id":"fixture.create","intent":"create","primitive":"press","target":{"role":"AXButton","identifier":"qa.create"},"post":{"kind":"present","role":"AXButton","identifier":"qa.item"}},
+ {"id":"fixture.delete","intent":"delete","primitive":"press","target":{"role":"AXButton","identifier":"qa.delete"},"post":{"kind":"absent","role":"AXButton","identifier":"qa.item"}},
+ {"id":"fixture.disable","intent":"execute","primitive":"press","target":{"role":"AXButton","identifier":"qa.disable"},"post":{"kind":"enabled","role":"AXButton","identifier":"qa.indicator","value":false}},
+ {"id":"control.wait","intent":"control","primitive":"wait","post":{"kind":"control"}},
+ {"id":"control.finish","intent":"control","primitive":"finish","post":{"kind":"control"}},
+ {"id":"control.cancel","intent":"control","primitive":"cancel","post":{"kind":"control"}}
+]

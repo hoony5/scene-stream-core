@@ -1,0 +1,86 @@
+-- SS formal reference; proof terms are candidates until the official checker accepts them.
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌*◌, ◌≤◌, ◌<◌
+from native.Bool use leb, ltb
+from std.Bool use Bool, cond, true, false
+from std.Path use refl, ◌≡◌
+
+-- FS-02: q is the latest committed event, capacity is the retained suffix size.
+pub retained : ℕ → ℕ → ℕ
+retained q cap = cond (leb q cap) q cap
+
+pub replayable : ℕ → ℕ → ℕ → Bool
+replayable q cap cursor = cond (leb cursor q) (leb (q - cursor) cap) false
+
+pub retained-bounded : (q cap : ℕ) → retained q cap ≤ cap
+unfolding retained
+retained-bounded q cap = grind
+
+pub latest-replayable : (q cap : ℕ) → replayable q cap q ≡ true
+unfolding replayable
+latest-replayable q cap = grind
+
+pub future-rejected : (q cap cursor : ℕ) → q < cursor → replayable q cap cursor ≡ false
+unfolding replayable
+future-rejected q cap cursor h = grind
+
+-- FS-03: cross-multiplied bound; division implementation refinement is separate.
+pub density-numerator-bounded : (c t : ℕ) → c ≤ t → 10000 * c ≤ 10000 * t
+density-numerator-bounded c t h = omega
+
+-- FS-04: numerical reference rank; the Rust enum binds ranks 0/1/2/3.
+pub generation : ℕ → ℕ
+generation age = cond (ltb age 250) 0 (cond (ltb age 2000) 1 (cond (ltb age 30000) 2 3))
+
+pub generation-bounded : (age : ℕ) → generation age ≤ 3
+unfolding generation
+generation-bounded age = grind
+
+pub generation-monotone : (a b : ℕ) → a ≤ b → generation a ≤ generation b
+unfolding generation
+generation-monotone a b h = grind
+
+pub generation-reset : generation 0 ≡ 0
+unfolding generation
+generation-reset = refl
+
+-- FS-05/01: elementary count bounds, not a proof of the rectangle/forest algorithm.
+pub count-envelope : (actual damage screen : ℕ) → actual ≤ damage → damage ≤ screen → actual ≤ screen
+count-envelope actual damage screen h k = omega
+
+-- FS-07: collection never authorizes deleting an uncommitted or unexpired event.
+pub collectable : ℕ → ℕ → ℕ → ℕ → Bool
+collectable seq committed age retention = cond (leb seq committed) (ltb retention age) false
+
+pub future-not-collectable : (seq committed age retention : ℕ) → committed < seq → collectable seq committed age retention ≡ false
+unfolding collectable
+future-not-collectable seq committed age retention h = grind
+
+pub unexpired-not-collectable : (seq committed age retention : ℕ) → age ≤ retention → collectable seq committed age retention ≡ false
+unfolding collectable
+unexpired-not-collectable seq committed age retention h = grind
+
+-- FS-09: pressure removes the excess, not more than the retained count.
+pub pressure-excess : (retained budget : ℕ) → retained - budget ≤ retained
+pressure-excess retained budget = omega
+
+pub pressure-bounded : (retained budget : ℕ) → retained - (retained - budget) ≤ budget
+pressure-bounded retained budget = omega
+
+-- FS-10: selecting outside a bounded candidate set is rejected.
+pub choice-allowed : ℕ → ℕ → Bool
+choice-allowed count selected = cond (leb count 4) (ltb selected count) false
+
+pub too-many-rejected : (count selected : ℕ) → 4 < count → choice-allowed count selected ≡ false
+unfolding choice-allowed
+too-many-rejected count selected h = grind
+
+-- FS-11: configured capability and caller authorization must intersect.
+pub permission-allowed : Bool → Bool → Bool → Bool
+permission-allowed allowed mutation authorized = cond allowed (cond mutation authorized true) false
+
+-- FS-12: bounded dispatch and serial monotonic accepted native observations.
+pub repeat-allowed : ℕ → ℕ → Bool
+repeat-allowed step-count total-count = cond (leb step-count 32) (leb total-count 128) false
+
+pub newer-snapshot : ℕ → ℕ → Bool
+newer-snapshot accepted incoming = ltb accepted incoming

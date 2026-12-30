@@ -1,0 +1,22 @@
+# Explicit opt-in local development database; no automatic pull or remote bind.
+services:
+  postgres:
+    image: postgres:19.0-alpine
+    pull_policy: never
+    environment:
+      POSTGRES_USER: scene
+      POSTGRES_DB: scene_demo
+      POSTGRES_PASSWORD: ${SCENE_PG_PASSWORD:?provide a private development password}
+    ports:
+      - "127.0.0.1:${SCENE_PG_PORT:-55432}:5432"
+    volumes:
+      - scene_pg_data:/var/lib/postgresql
+    healthcheck:
+      # The image starts a temporary Unix-socket-only server during initialization.
+      # Probe TCP to wait for the actual application-facing server.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "scene", "-d", "scene_demo"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+volumes:
+  scene_pg_data:

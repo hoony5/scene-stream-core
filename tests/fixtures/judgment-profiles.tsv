@@ -1,0 +1,14 @@
+# profile<TAB>expected phase<TAB>English<TAB>Korean
+ooda	observe	please take a screenshot of the current application layout	현재 앱 레이아웃을 스크린샷으로 남겨줘
+ooda	orient	I will quickly compare the two proposals	내가 지금 두 제안서를 비교해줘
+ooda	decide	please optimize the rendering loop a little	렌더링 루프를 좀 더 최적화해줘
+ooda	act	please execute the build now	지금 빌드를 실행해줘
+pdca	plan	plan a realistic milestone for the roadmap	로드맵의 현실적인 목표를 기획해줘
+pdca	do	please run the test suite now	지금 테스트 스위트를 실행해줘
+pdca	check	verify the result of the test	테스트 결과를 검증해줘
+pdca	act	please optimize the rendering loop a little	렌더링 루프를 좀 더 최적화해줘
+aarrr	acquisition	find customer acquisition data	신규 고객 유입 분석해줘
+aarrr	activation	measure activation rate	활성화율을 분석해줘
+aarrr	retention	measure churn this week	재방문 비율 검토해줘
+aarrr	referral	review referral results	친구 추천 성과 점검해줘
+aarrr	revenue	predict revenue next month	다음 달 매출 분석해줘

@@ -1,0 +1,31 @@
+[package]
+name = "scene-stream"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+[workspace]
+members = ["modules/scene-development-dsl"]
+resolver = "3"
+
+[dependencies]
+scene-development-dsl = { path = "modules/scene-development-dsl" }
+rusqlite = { version = "=0.41.0", features = ["bundled"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+
+[features]
+default = ["windows-mimalloc"]
+postgres-store = ["dep:postgres"]
+vision-native = ["dep:libloading"]
+windows-mimalloc = ["dep:mimalloc"]
+
+[target.'cfg(windows)'.dependencies]
+mimalloc = { version = "=3.7.3", optional = true }
+
+[dependencies.postgres]
+version = "0.19.15"
+optional = true
+
+[dependencies.libloading]
+version = "0.8.9"
+optional = true

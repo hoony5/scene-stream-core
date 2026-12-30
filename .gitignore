@@ -1,0 +1,12 @@
+/target/
+/native/scene-mac
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+__pycache__/
+/native/windows/bin/
+/native/windows/obj/

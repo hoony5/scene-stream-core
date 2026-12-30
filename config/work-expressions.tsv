@@ -1,0 +1,48 @@
+# domain	target	type	anchor_slot	frame (literal fragments and named slots; no complete sentence examples)
+planning	requirements	Think.Generate.Design	target	turn {source} into {target}
+planning	requirements	Think.Generate.Design	target	convert {source} into {target}
+planning	requirements	Think.Generate.Design	target	{source}를 {target}으로 바꿔줘
+planning	requirements	Think.Generate.Design	target	{source}을 {target}로 바꿔줘
+planning	roadmap	Think.Generate.Plan	target	work out {target} for {time}
+planning	roadmap	Think.Generate.Plan	target	establish {target} for {time}
+planning	roadmap	Think.Generate.Plan	target	{time} {target}를 수립해 줘
+planning	roadmap	Think.Generate.Plan	target	{time} {target}을 수립해줘
+marketing	audience	Think.Evaluate.Compare	target	find {target} with low {criterion}
+marketing	audience	Think.Evaluate.Compare	target	find {target} with high {criterion}
+marketing	audience	Think.Evaluate.Compare	target	{criterion}이 낮은 {target}을 찾아줘
+marketing	audience	Think.Evaluate.Compare	target	{criterion}이 높은 {target}을 찾아줘
+marketing	conversion	Think.Decide.Optimize	target	increase {target} without increasing {constraint}
+marketing	conversion	Think.Decide.Optimize	target	improve {target} without increasing {constraint}
+marketing	conversion	Think.Decide.Optimize	target	{constraint}를 늘리지 말고 {target}을 올려줘
+marketing	conversion	Think.Decide.Optimize	target	{constraint}을 늘리지 말고 {target}을 높여줘
+qa	defect	Action.Execute.Invoke	target	reproduce {target} after {condition}
+qa	defect	Action.Execute.Invoke	target	reproduce {target} when {condition}
+qa	defect	Action.Execute.Invoke	target	{condition} 후 {target} 재현해
+qa	defect	Action.Execute.Invoke	target	{condition} 때 {target} 재현해줘
+qa	test	Think.Analyze.Extract	target	find out which {target} we have missed
+qa	test	Think.Analyze.Extract	target	identify missing {target}
+qa	test	Think.Analyze.Extract	target	놓친 {target}가 무엇인지 찾아줘
+qa	test	Think.Analyze.Extract	target	누락된 {target} 찾아줘
+security	access	Think.Evaluate.Risk	target	review whether {target} has gaps
+security	access	Think.Evaluate.Risk	target	check whether {target} has gaps
+security	access	Think.Evaluate.Risk	target	{target}에 빈틈이 있는지 검토해
+security	access	Think.Evaluate.Risk	target	{target}에 허점이 있는지 점검해
+security	incident	Think.Analyze.Cause	target	identify the causes of {target}
+security	incident	Think.Analyze.Cause	target	find the cause of {target}
+security	incident	Think.Analyze.Cause	target	{target}의 원인을 파악해
+security	incident	Think.Analyze.Cause	target	{target}의 원인 규명
+development	code	Think.Decide.Optimize	target	avoid unnecessary {resource} in {target}
+development	code	Think.Decide.Optimize	target	reduce unnecessary {resource} in {target}
+development	code	Think.Decide.Optimize	target	{target}에서 불필요한 {resource}를 줄여줘
+development	code	Think.Decide.Optimize	target	{target}에서 불필요한 {resource}을 줄여줘
+development	build	Action.Prepare.Plan	target	prepare {target} with {context}
+development	build	Action.Prepare.Plan	target	prepare {target} for {context}
+development	build	Action.Prepare.Plan	target	{context} {target} 준비해
+daily	calendar	Action.Prepare.Plan	-	remind me to {task} before {time}
+daily	calendar	Action.Prepare.Plan	-	remind me to {task} after {time}
+daily	calendar	Action.Prepare.Plan	-	{time} 전에 {task}라고 알려줘
+daily	calendar	Action.Prepare.Plan	-	{time} 전에 {task}라고 리마인드해
+daily	calendar	Think.Evaluate.Compare	-	find a convenient time for {actor} to meet {time}
+daily	calendar	Think.Evaluate.Compare	-	find a suitable time for {actor} to meet {time}
+daily	calendar	Think.Evaluate.Compare	-	{time}에 {actor} 만날 만한 시간을 찾아줘
+daily	calendar	Think.Evaluate.Compare	-	{time}에 {actor} 만나기 좋은 시간을 찾아줘

@@ -1,0 +1,82 @@
+#![targets("x86_64-linux")]
+
+#[total]
+pub fn replayable(revision: u64, capacity: u64, cursor: u64) -> bool
+    ensures { result ≡ specs.replayable revision capacity cursor }
+{
+    if cursor > revision { false }
+    else { revision - cursor <= capacity }
+}
+
+#[total]
+pub fn generation(age: u64) -> u8
+    ensures { result ≡ specs.generation age }
+{
+    if age < 250 { 0 }
+    else if age < 2000 { 1 }
+    else if age < 30000 { 2 }
+    else { 3 }
+}
+
+#[total]
+pub fn strategy(bps: u16, changed: bool, previous_dense: bool, structural: bool) -> u8
+    ensures { result ≡ specs.strategy bps changed previous_dense structural }
+{
+    if structural { 3 }
+    else if !changed { 0 }
+    else {
+        let threshold: u16 = if previous_dense { 3000 } else { 5000 };
+        if bps < threshold { 1 } else { 2 }
+    }
+}
+
+#[total]
+pub fn collectable(seq: u64, committed: u64, age: u64, retention: u64) -> bool
+    ensures { result ≡ specs.collectable seq committed age retention }
+{
+    if seq > committed { false }
+    else { age > retention }
+}
+
+#[total]
+pub fn pressure_excess(retained: u64, budget: u64) -> u64
+    ensures { result ≡ specs.pressure_excess retained budget }
+{
+    if retained > budget { retained - budget } else { 0 }
+}
+
+#[total]
+pub fn choice_allowed(count: u64, selected: u64) -> bool
+    ensures { result ≡ specs.choice_allowed count selected }
+{
+    if count > 4 { false }
+    else { selected < count }
+}
+
+#[total]
+pub fn permission_allowed(allowed: bool, mutation: bool, authorized: bool) -> bool
+    ensures { result ≡ specs.permission_allowed allowed mutation authorized }
+{
+    if allowed { if mutation { authorized } else { true } } else { false }
+}
+
+#[total]
+pub fn repeat_allowed(step_count: u64, total_count: u64) -> bool
+    ensures { result ≡ specs.repeat_allowed step_count total_count }
+{
+    if step_count > 32 { false } else { total_count <= 128 }
+}
+
+#[total]
+pub fn newer_snapshot(accepted: u64, incoming: u64) -> bool
+    ensures { result ≡ specs.newer_snapshot accepted incoming }
+{
+    accepted < incoming
+}
+
+#[total]
+pub fn row_tile_changed(full: bool, row_changed: bool, tile_changed: bool) -> bool
+    ensures { result ≡ specs.row_tile_changed full row_changed tile_changed }
+{
+    if full { true } else { if row_changed { tile_changed } else { false } }
+}

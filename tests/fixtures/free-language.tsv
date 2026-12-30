@@ -1,0 +1,65 @@
+# stable path	English	Korean
+Observe.Capture.Screen	please take a screenshot of the current application layout	현재 앱 레이아웃을 스크린샷으로 남겨줘
+Observe.Capture.Voice	can you record the audio from this meeting somehow	이번 회의의 오디오를 녹음해줘
+Observe.Capture.Event	subscribe to the new notification events from the server	서버의 신규 알림 이벤트를 구독해줘
+Observe.Capture.Data	gather raw telemetry data for the service	서비스의 원시 측정 데이터를 수집해줘
+Observe.Detect.Change	notice any changes in the specification over time	명세가 변경되는지 지속적으로 감지해줘
+Observe.Detect.Anomaly	spot abnormal requests in the traffic stream	트래픽에서 비정상 요청을 탐지해줘
+Observe.Detect.Pattern	identify recurring patterns in the service logs	서비스 로그의 반복 패턴을 발견해줘
+Observe.Detect.Condition	detect whether the temperature threshold is reached	온도 임계값의 충족 조건을 감지해줘
+Observe.Track.Object	follow the position of the delivery vehicle	배송 차량의 위치를 추적해줘
+Observe.Track.State	track the latest state of the production process	운영 프로세스의 현재 상태를 추적해줘
+Observe.Track.Context	follow the evolving context of this conversation	이 대화의 문맥을 계속 추적해줘
+Observe.Track.Progress	track the completion progress of the release project	릴리즈 프로젝트의 진행률을 추적해줘
+Observe.Monitor.Performance	watch the backend latency under load	백엔드의 부하 시 지연시간을 모니터링해줘
+Observe.Monitor.Stability	monitor the reliability of the service continuously	서비스의 안정성을 지속 감시해줘
+Observe.Monitor.Environment	watch temperature and humidity in the room	실내 온도와 습도 환경을 모니터링해줘
+Observe.Monitor.Result	monitor the outcome of the advertising campaign	광고 캠페인의 성과를 계속 감시해줘
+Think.Analyze.Decompose	please break down the feature into manageable parts	기능을 관리 가능한 단위로 쪼개줘
+Think.Analyze.Classify	sort the new customer survey entries by category	새 고객 설문의 항목을 유형화해줘
+Think.Analyze.Extract	summarize the proposal in a few key points	제안서의 핵심 내용을 요약해줘
+Think.Analyze.Cause	diagnose why the service keeps crashing	서비스의 장애 원인을 진단해줘
+Think.Generate.Plan	plan a realistic milestone for the next release	다음 릴리즈에 맞는 마일스톤을 기획해줘
+Think.Generate.Design	design a clearer form for the input screen	입력 화면을 더 명확하게 설계해줘
+Think.Generate.Hypothesis	form a hypothesis explaining the conversion drop	전환율 하락에 대한 가설을 세워줘
+Think.Generate.Alternative	suggest alternative approaches to the feature request	기능 요청에 대한 다른 대안을 제안해줘
+Think.Evaluate.Compare	compare both vendors against the delivery deadline	두 업체를 납기 기준으로 비교해줘
+Think.Evaluate.Validate	review this branch for maintainability issues	이 브랜치의 유지보수성을 검토해줘
+Think.Evaluate.Predict	predict expected revenue for the coming campaign	다음 캠페인의 매출을 예측해줘
+Think.Evaluate.Risk	analyze the risk of the access policy	접근 정책의 위험성을 분석해줘
+Think.Decide.Select	pick the most appropriate proposal for the project	프로젝트에 가장 적절한 제안서를 선택해줘
+Think.Decide.Priority	rank the outstanding bug reports by urgency	남은 버그 보고서의 우선순위를 정해줘
+Think.Decide.Optimize	tune the compilation process to be faster	컴파일 과정을 더 빠르게 최적화해줘
+Think.Decide.Defer	postpone the decision about the product roadmap	제품 로드맵에 대한 결정을 보류해줘
+IO.Read.Lookup	read the exact value stored in the latest specification	최신 명세에 저장된 값을 조회해줘
+IO.Read.Search	find the relevant email in the archive	보관함에서 관련 이메일을 찾아줘
+IO.Read.Explore	inspect the layout of the repository structure	저장소의 내부 구조를 탐색해줘
+IO.Read.Collect	fetch the existing research about the audience	고객층의 기존 자료를 가져와줘
+IO.Create.Generate	create a fresh document from the notes	메모를 바탕으로 새 문서를 생성해줘
+IO.Create.Register	register the newly agreed meeting in the calendar	합의된 새 회의를 캘린더에 등록해줘
+IO.Create.Copy	duplicate the attachment as a separate file	첨부파일을 별도 파일로 복제해줘
+IO.Create.Record	log the outcome into the test report	결과를 테스트 보고서에 기록해줘
+IO.Update.Modify	patch the current backend implementation	현재 백엔드 구현을 수정해줘
+IO.Update.Merge	integrate the changes from the feature branch	기능 브랜치의 변경 내용을 병합해줘
+IO.Update.Replace	replace the brand image with the revised one	브랜드 이미지를 수정본으로 교체해줘
+IO.Update.Sync	sync the latest appointments to the calendar	최신 약속을 캘린더에 동기화해줘
+IO.Delete.Remove	remove the obsolete attachment from the archive	보관함의 오래된 첨부파일을 삭제해줘
+IO.Delete.Release	detach the allocated compute capacity after processing	처리 후 할당한 자원을 해제해줘
+IO.Delete.Reset	clear the current preference settings to defaults	현재 환경설정을 기본값으로 초기화해줘
+IO.Delete.Expire	mark the outdated discount code as expired	오래된 할인 코드를 만료 처리해줘
+Action.Prepare.Bind	bind the input values to the API parameters	입력값을 API 파라미터에 바인딩해줘
+Action.Prepare.Authorize	check the permission for the repository	저장소 접근 권한을 확인해줘
+Action.Prepare.Resource	reserve additional capacity for the process	프로세스에 추가 리소스를 예약해줘
+Action.Prepare.Plan	schedule the backup for next week	다음 주 백업 일정을 예약해줘
+Action.Execute.Invoke	launch the smoke tests on the current build	현재 빌드에서 스모크 테스트를 실행해줘
+Action.Execute.Transform	transform the photo into a smaller format	사진을 더 작은 형식으로 변환해줘
+Action.Execute.Transfer	upload the finished presentation to the service	완성된 발표 자료를 서비스에 업로드해줘
+Action.Execute.Delegate	assign the remaining task to the reviewer	남은 업무를 검토 담당자에게 위임해줘
+Action.Verify.Result	validate the observed outcome of the test	테스트에서 관찰된 결과를 검증해줘
+Action.Verify.State	verify the current state of the backend process	백엔드 프로세스의 상태를 검증해줘
+Action.Verify.Contract	check the contract of the endpoint against the specification	엔드포인트의 계약을 명세 기준으로 검증해줘
+Action.Verify.SideEffect	verify the side effects caused by the hotfix	핫픽스로 발생한 부작용을 검증해줘
+Action.Recover.Retry	rerun the failed smoke test on this branch	이 브랜치의 실패한 스모크 테스트를 재실행해줘
+Action.Recover.Rollback	revert the last release to its previous version	마지막 릴리즈를 이전 버전으로 원복해줘
+Action.Recover.Stop	cancel the running background process	실행 중인 백그라운드 프로세스를 중단해줘
+Action.Recover.Substitute	switch over to an alternative endpoint	대체 엔드포인트로 전환해줘

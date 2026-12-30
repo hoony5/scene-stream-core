@@ -1,0 +1,30 @@
+# domain<TAB>concept<TAB>English aliases<TAB>Korean aliases
+daily	invoice	invoice|receipt|bill|invoice number	청구서|영수증|고지서|청구서 번호
+daily	order	order|purchase order|order item	주문|주문서|주문 항목
+daily	conversation	conversation|dialogue|conversation context	대화|대화 맥락|대화 내용
+daily	environment	room|room conditions|temperature|humidity|room environment	실내|실내 환경|온도|습도
+daily	settings	settings|preference|configuration|preference settings	설정|환경설정|환경 설정
+daily	resource	resource|reserved resource|capacity	자원|리소스|예약된 자원
+daily	task	task|job|work item|review task	작업|업무|검토 업무
+daily	coupon	coupon|voucher|discount code	쿠폰|할인권|할인 코드
+daily	image	image|picture|image format|photo	이미지|사진|이미지 포맷
+daily	audio	audio|voice|interview|recording|sound	음성|오디오|인터뷰|녹음 자료|소리
+daily	robot	robot|vehicle|delivery robot	로봇|차량|배송 로봇
+daily	vendor	vendor|supplier|contractor	업체|공급사|협력사
+daily	report	report|presentation|draft|notes	보고서|발표 자료|초안|메모
+development	project	project|workspace|project progress	프로젝트|워크스페이스|프로젝트 진척도
+development	event	event|login event|notification	이벤트|로그인 이벤트|알림 이벤트
+development	traffic	traffic|throughput|request rate	트래픽|처리량|처리 성능|요청률
+development	parameter	parameter|function parameter|argument	파라미터|함수 파라미터|인자|매개변수
+development	backup	backup|restore point|snapshot	백업|복구 지점|스냅샷
+development	application	application|app|app stability|application stability|process state	앱|앱 안정성|애플리케이션|프로세스 상태
+development	contract	contract|api contract|schema	계약|API 계약|스키마
+marketing	survey	survey|customer survey|survey data|dataset	설문|고객 설문|설문 데이터|데이터셋
+marketing	retention	churn|user churn|retention|purchases	이탈|고객 이탈|유지율|구매
+marketing	brand	logo|brand|brand asset	로고|브랜드|브랜드 에셋
+planning	launch	launch date|deadline|delivery date	출시일|마감일|납기
+security	credential	credentials|credential|credential exposure|secret	인증정보|인증 정보|자격 증명|비밀키
+qa	outcome	test outcome|test result|bug report	테스트 결과|버그 보고서|테스트 성과
+daily	dashboard	dashboard|control panel	대시보드|제어판
+
+security	access	access|authorization policy	접근|인가 정책

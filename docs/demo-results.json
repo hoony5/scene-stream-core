@@ -1,0 +1,12 @@
+{
+  "base_revision": "e473704",
+  "date": "2026-12-30",
+  "host": "Windows x64, Rust 1.94.1",
+  "postgres": "19.0, isolated loopback container",
+  "scope": "Synthetic metadata only; no screen or microphone capture",
+  "results": [
+    {"backend":"sqlite","child_x":30,"children":1,"closed":true,"committed":3,"events":3,"input_batches":2,"result":"PASS"},
+    {"backend":"postgres","child_x":30,"children":1,"closed":true,"committed":3,"events":3,"input_batches":2,"result":"PASS"}
+  ],
+  "independent_postgres_event_count": 3
+}

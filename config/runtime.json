@@ -1,0 +1,105 @@
+{
+  "commands": {
+    "scene.stats": {
+      "op": "scene.stats",
+      "params": {}
+    },
+    "scene.node": {
+      "op": "scene.node",
+      "params": {
+        "id": {
+          "type": "int",
+          "min": 0,
+          "max": 9223372036854775807
+        }
+      }
+    },
+    "scene.diff": {
+      "op": "scene.diff",
+      "params": {
+        "since": {
+          "type": "int",
+          "min": 0,
+          "max": 9223372036854775807
+        }
+      }
+    },
+    "scene.list": {
+      "op": "scene.list",
+      "params": {}
+    },
+    "scene.recent": {
+      "op": "scene.recent",
+      "params": {}
+    }
+  },
+  "recipes": {
+    "inspect": {
+      "params": {
+        "id": {
+          "type": "int",
+          "min": 0,
+          "max": 9223372036854775807
+        }
+      },
+      "steps": [
+        {
+          "command": "scene.stats",
+          "args": {}
+        },
+        {
+          "command": "scene.node",
+          "args": {
+            "id": {
+              "param": "id"
+            }
+          }
+        }
+      ]
+    },
+    "inspect-repeat": {
+      "params": {
+        "enabled": {
+          "type": "bool"
+        },
+        "count": {
+          "type": "int",
+          "min": 0,
+          "max": 32
+        }
+      },
+      "steps": [
+        {
+          "id": "initial",
+          "command": "scene.stats",
+          "args": {}
+        },
+        {
+          "id": "delta",
+          "command": "scene.diff",
+          "args": {
+            "since": {
+              "result": "initial",
+              "pointer": "/detail/revision"
+            }
+          },
+          "when": {
+            "param": "enabled"
+          },
+          "repeat": {
+            "param": "count"
+          }
+        }
+      ]
+    }
+  },
+  "triggers": [],
+  "allow": [
+    "scene.stats",
+    "scene.node",
+    "scene.diff",
+    "scene.list",
+    "scene.recent"
+  ],
+  "autonomous": []
+}

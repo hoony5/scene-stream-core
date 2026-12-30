@@ -1,0 +1,65 @@
+# stable path<TAB>action cues<TAB>disambiguating evidence (empty = distinctive action)
+Observe.Capture.Screen	screenshot|screen grab|screen capture|스크린샷|캡처|스크린 캡처|화면 촬영	
+Observe.Capture.Voice	record|capture|녹음|녹취	voice|audio|sound|speech|interview|음성|소리|오디오|인터뷰
+Observe.Capture.Event	listen|subscribe|capture|receive|받아|수신|구독|수집	event|notification|login|이벤트|알림|로그인
+Observe.Capture.Data	collect|capture|gather|모아|수집|채집	data|survey|dataset|telemetry|데이터|설문|측정값
+Observe.Detect.Change	detect|notice|spot|감지|탐지|알아내	change|difference|changed|변경|변화|바뀌는지
+Observe.Detect.Anomaly	detect|notice|spot|감지|탐지|발견	anomaly|unusual|abnormal|spike|이상|비정상|급증|비정상적
+Observe.Detect.Pattern	detect|identify|spot|감지|탐지|발견	pattern|recurring|repeated|패턴|반복|규칙성
+Observe.Detect.Condition	detect|notice|check|감지|탐지|알아내	condition|threshold|trigger|조건|임계값|충족
+Observe.Track.Object	track|follow|추적|따라가	object|robot|vehicle|position|객체|대상|로봇|차량|위치
+Observe.Track.State	track|follow|추적	state|status|상태|현황
+Observe.Track.Context	track|follow|추적	context|conversation|맥락|문맥|대화
+Observe.Track.Progress	track|follow|추적	progress|completion|진척|진행률|진척도
+Observe.Monitor.Performance	monitor|watch|감시|모니터링	performance|throughput|latency|speed|성능|처리량|처리 성능|속도|지연시간
+Observe.Monitor.Stability	monitor|watch|감시|모니터링	stability|reliability|uptime|안정성|가용성
+Observe.Monitor.Environment	monitor|watch|감시|모니터링	environment|conditions|temperature|humidity|환경|온도|습도
+Observe.Monitor.Result	monitor|watch|감시|모니터링	result|outcome|결과|성과
+Think.Analyze.Decompose	decompose|break down|분해|쪼개|나눠	
+Think.Analyze.Classify	classify|sort|categorize|분류|유형화|범주화	
+Think.Analyze.Extract	extract|summarize|요약|추출|핵심 정리	
+Think.Analyze.Cause	diagnose|troubleshoot|analyze|분석|진단|파악	cause|root cause|reason|crash|원인|근본 원인|충돌|장애
+Think.Generate.Plan	plan|draft|기획|계획|수립	roadmap|plan|goal|requirements|로드맵|기획|계획|목표|요구사항
+Think.Generate.Design	design|sketch|prototype|설계|디자인|구체화	
+Think.Generate.Hypothesis	hypothesize|form|가설|가정	hypothesis|supposition|가설|가정
+Think.Generate.Alternative	propose|suggest|제안|생성	alternative|alternatives|option|대안|선택지
+Think.Evaluate.Compare	compare|contrast|비교|대조	
+Think.Evaluate.Validate	evaluate|review|audit|assess|검토|평가|리뷰|점검	
+Think.Evaluate.Predict	predict|forecast|예측|전망	
+Think.Evaluate.Risk	assess|analyze|evaluate|평가|분석|검토	risk|threat|vulnerability|위험|위협|취약점
+Think.Decide.Select	choose|select|pick|선택|골라	
+Think.Decide.Priority	prioritize|rank|triage|우선순위|순위	
+Think.Decide.Optimize	optimize|tune|improve|최적화|튜닝|개선	
+Think.Decide.Defer	defer|postpone|delay|보류|미뤄	
+IO.Read.Lookup	look up|read|lookup|조회|읽어	
+IO.Read.Search	search|find|검색|찾아	
+IO.Read.Explore	explore|inspect|browse|탐색|살펴	
+IO.Read.Collect	retrieve|gather|fetch|가져와|불러와|수집	
+IO.Create.Generate	create|generate|생성|만들어	
+IO.Create.Register	register|enroll|등록|신규 등록	
+IO.Create.Copy	copy|duplicate|clone|복사|복제	
+IO.Create.Record	log|record|기록|기입	
+IO.Update.Modify	edit|modify|update|patch|refactor|수정|편집|패치|변경	
+IO.Update.Merge	merge|integrate|combine|병합|통합|머지	
+IO.Update.Replace	replace|substitute|교체|치환	
+IO.Update.Sync	synchronize|sync|동기화	
+IO.Delete.Remove	delete|remove|erase|삭제|지워	
+IO.Delete.Release	detach|release|unbind|해제|분리	
+IO.Delete.Reset	reset|clear|초기화|리셋	
+IO.Delete.Expire	expire|mark expired|만료	
+Action.Prepare.Bind	bind|바인딩|연결	parameter|argument|파라미터|인자|매개변수
+Action.Prepare.Authorize	check|authorize|request|확인|요청	permission|authorized|authorization|access|권한|인가|접근 권한
+Action.Prepare.Resource	reserve|allocate|provision|할당|예약	resource|capacity|compute|자원|리소스
+Action.Prepare.Plan	schedule|prepare|예약|준비	schedule|execution|backup|일정|실행|백업
+Action.Execute.Invoke	run|execute|launch|reproduce|실행|재현|돌려	
+Action.Execute.Transform	convert|transform|변환	
+Action.Execute.Transfer	send|deliver|upload|publish|push|전송|발송|업로드|푸쉬|푸시|게시	
+Action.Execute.Delegate	delegate|assign|위임|할당	task|job|업무|작업
+Action.Verify.Result	verify|validate|check|검증|확인	result|outcome|결과
+Action.Verify.State	verify|validate|check|검증|확인	state|status|상태
+Action.Verify.Contract	verify|validate|check|검증|확인	contract|specification|schema|계약|명세|스키마
+Action.Verify.SideEffect	verify|validate|check|검증|확인	side effect|side effects|부작용
+Action.Recover.Retry	retry|rerun|재시도|재실행	
+Action.Recover.Rollback	rollback|roll back|revert|원복|롤백|되돌려	
+Action.Recover.Stop	stop|cancel|중단|취소|멈춰	
+Action.Recover.Substitute	switch|fallback|전환|대체	fallback|alternative|대체|대안

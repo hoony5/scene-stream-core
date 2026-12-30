@@ -1,0 +1,3 @@
+module(name = "scene_stream_contracts")
+bazel_dep(name = "rattle")
+# Supply the pinned upstream directory with --override_module=rattle=/path/to/rattle/rattle.

@@ -1,0 +1,27 @@
+# domain<TAB>concept<TAB>English aliases<TAB>Korean aliases
+planning	requirements	requirements|requirement|specification|acceptance criteria|requirements document|scope|ac	요구사항|요구 조건|명세|완료 조건|수용 기준|요건|요구서|기능명세
+planning	roadmap	roadmap|product roadmap|milestone|milestones|objectives|project goals|okr	로드맵|제품 로드맵|마일스톤|목표|분기 목표|오케이알
+planning	feature	feature|features|user story|backlog|stories|epic|mvp	기능|사용자 스토리|백로그|스토리|에픽|엠브이피
+planning	proposal	proposal|project proposal|proposals|pitch|brief	제안서|기획안|피치|브리프|제안
+marketing	market	market|market research|competitors|benchmark|competitor analysis	시장|시장조사|경쟁사|벤치마크|경쟁사 분석
+marketing	campaign	campaign|advertising campaign|ad campaign|creative|landing page|ad spend|advertising spend	캠페인|광고 캠페인|광고|소재|랜딩|광고비|집행비
+marketing	conversion	conversion rate|conversion|roi|roas|cpa|cpc|ctr|sales|revenue|funnel	전환율|전환|투자수익률|로아스|씨피에이|클릭률|매출|퍼널
+marketing	audience	audience|customer segment|target customers|acquisition channels|customer acquisition channels|lead|leads|persona	고객층|고객 세그먼트|타깃 고객|유입 채널|리드|페르소나
+qa	test	test suite|test|test cases|test case|tests|smoke test|smoke tests|smoke|test coverage|e2e	테스트|테스트 케이스|테스트 스위트|스모크 테스트|스모크|테스트 커버리지|이투이
+qa	defect	defect|bug|defects|bugs|crash|mobile crash|repro|issue|issues|ticket	결함|버그|크래시|앱이 꺼지는 현상|재현|이슈|티켓
+qa	regression	regression|regression test|regression tests|regression suite	회귀|회귀 테스트|리그레션|회귀 검증
+qa	release_quality	release quality|test results|quality|qa signoff|quality gate|acceptance test	릴리즈 품질|테스트 결과|품질|큐에이|품질 게이트|인수 테스트
+security	threat	threat|threats|threat model|attack surface|threat modeling	위협|위협 모델|공격 표면|위협 모델링
+security	vulnerability	vulnerability|vulnerabilities|cve|security gap|security gaps	취약점|보안 취약점|취약점 점검|씨브이이|보안 허점
+security	access	access policy|access rights|permissions|authentication flow|auth flow|auth|rbac|iam|authorization	접근 정책|접근 권한|권한|인증 절차|인증 흐름|인증|인가|아이에이엠|알백
+security	incident	security incident|incident|security event|unauthorized requests|unauthorized request|security alert	보안 사고|사고|보안 이벤트|무단 요청|보안 경보|인시던트
+development	code	code|source code|function|rendering loop|render loop|hotfix|patch|refactor|implementation	코드|소스 코드|함수|렌더링 루프|핫픽스|패치|리팩터링|구현
+development	build	build|project build|compilation|release|deployment|deploy|ci|cd	빌드|프로젝트 빌드|컴파일|릴리즈|배포|시디|씨아이
+development	repository	repository|repo|git repository|branch|current branch|pr|pull request|commit|main branch	저장소|레포|깃 저장소|브랜치|현재 브랜치|피알|풀 리퀘스트|커밋|메인 브랜치
+development	service	service|server|process|api|endpoint|backend|frontend|latency	서비스|서버|프로세스|에이피아이|엔드포인트|백엔드|프론트엔드|지연시간
+daily	calendar	calendar|schedule|appointment|meeting|meet|reminder|time slot|standup	일정|약속|캘린더|미팅|회의|알림|리마인더|스탠드업
+daily	message	message|email|mail|dm|slack|chat|kakao	메시지|이메일|메일|디엠|슬랙|채팅|카톡
+daily	file	file|document|files|attachment|asset|assets	파일|문서|첨부파일|에셋|자료
+daily	music	music|playlist|song|audio track|track list	음악|플레이리스트|노래|음원|곡 목록
+daily	device	device|computer|phone|laptop|desktop|tablet	기기|컴퓨터|휴대폰|노트북|데스크톱|태블릿
+daily	screen	screen|display|ui|screen layout	화면|디스플레이|유아이|화면 레이아웃

@@ -1,0 +1,17 @@
+﻿# scope<TAB>focus canonical<TAB>gold domain<TAB>gold concept<TAB>English<TAB>Korean
+development	repository	development	repository	review this branch for maintainability issues	이 브랜치를 이슈 관점에서 검토해줘
+planning	roadmap	planning	roadmap	plan this roadmap for the next release	이 로드맵을 릴리즈 기준으로 계획해줘
+marketing	campaign	marketing	campaign	review this campaign for expected sales	이 캠페인을 매출 기준으로 검토해줘
+qa	regression	qa	regression	run this regression against the test suite	이 회귀를 테스트 스위트 기준으로 실행해줘
+development	code	development	code	patch this implementation on the backend	이 구현을 백엔드에서 수정해줘
+daily	file	daily	file	create this document from the notes	이 문서를 메모에 맞춰 생성해줘
+qa	test	qa	test	log this test into the report	이 테스트를 보고서에 기록해줘
+security	access	security	access	check this permission for the repository	이 권한을 레포 기준으로 점검해줘
+marketing	audience	marketing	audience	fetch this customer segment from the file	이 고객 세그먼트를 파일에서 가져와줘
+planning	feature	planning	feature	review this feature against the repository	이 기능을 레포 기준으로 검토해줘
+development	repository	security	access	check the permission for the repository	레포의 권한을 점검해줘
+development	repository	qa	defect	review this issue in the branch	이 이슈를 브랜치에서 검토해줘
+marketing	campaign	daily	calendar	check the meeting schedule	회의 일정을 확인해줘
+development	code	development	code	patch orbit-code implementation on the backend	orbit-code 구현을 백엔드에서 수정해줘
+qa	test	qa	test	log orbit-test test into the report	orbit-test 테스트를 보고서에 기록해줘
+planning	roadmap	planning	roadmap	review this roadmap for project goals	이 로드맵을 프로젝트 목표 기준으로 검토해줘

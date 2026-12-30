@@ -1,0 +1,65 @@
+# stable path<TAB>English aliases<TAB>Korean aliases
+Observe.Capture.Screen	capture screen|capture display	화면 캡처|화면 촬영
+Observe.Capture.Voice	record audio|capture voice	음성 수집|음성 녹음
+Observe.Capture.Event	capture events|listen for events	이벤트 수집|이벤트 수신
+Observe.Capture.Data	collect data|capture data	데이터 수집|데이터 채집
+Observe.Detect.Change	detect changes|detect change	변경 감지|변화 감지
+Observe.Detect.Anomaly	detect anomalies|detect anomaly	이상 감지|이상 탐지
+Observe.Detect.Pattern	detect patterns|detect pattern	패턴 감지|패턴 탐지
+Observe.Detect.Condition	detect condition|detect conditions	조건 감지|조건 탐지
+Observe.Track.Object	track object|track objects	객체 추적|대상 추적
+Observe.Track.State	track state|track status	상태 추적|상태 추적해
+Observe.Track.Context	track context|follow context	문맥 추적|맥락 추적
+Observe.Track.Progress	track progress|follow progress	진행률 추적|진척 추적
+Observe.Monitor.Performance	monitor performance|watch performance	성능 감시|성능 모니터링
+Observe.Monitor.Stability	monitor stability|watch stability	안정성 감시|안정성 모니터링
+Observe.Monitor.Environment	monitor environment|watch environment	환경 감시|환경 모니터링
+Observe.Monitor.Result	monitor results|watch results	결과 감시|결과 모니터링
+Think.Analyze.Decompose	decompose|break down	분해|분해해
+Think.Analyze.Classify	classify|categorize	분류|분류해
+Think.Analyze.Extract	extract|summarize	추출|요약해
+Think.Analyze.Cause	analyze root cause|find root cause|root cause analysis|diagnose	원인 분석|근본 원인 분석|원인 파악|원인 규명
+Think.Generate.Plan	plan|draft plan|scope out|draft roadmap	기획|기획해|스코프 잡기|목표 수립|계획 수립
+Think.Generate.Design	design|draft design|sketch|prototype	설계|설계해|구체화|프로토타입 설계
+Think.Generate.Hypothesis	hypothesize|form hypothesis	가설 수립|가설 세워줘
+Think.Generate.Alternative	propose alternatives|suggest alternatives	대안 생성|대안 제안
+Think.Evaluate.Compare	compare|contrast	비교|비교해
+Think.Evaluate.Validate	evaluate|assess|review|audit|sanity check	평가|평가해|검토|리뷰|리뷰해|점검
+Think.Evaluate.Predict	predict|forecast	예측|예측해
+Think.Evaluate.Risk	assess risk|analyze risk	위험 평가|위험 분석
+Think.Decide.Select	select|choose	선택|선택해
+Think.Decide.Priority	prioritize|rank priorities|triage	우선순위 설정|우선순위 정해줘|트리아지|우선순위 잡기
+Think.Decide.Optimize	optimize|find optimum|tune|improve	최적화|최적화해|튜닝|개선해
+Think.Decide.Defer	defer decision|postpone decision	판단 보류|결정 보류
+IO.Read.Lookup	read|look up	조회|조회해
+IO.Read.Search	search|find	검색|찾아줘
+IO.Read.Explore	explore|inspect	탐색|탐색해
+IO.Read.Collect	gather|retrieve	수집|가져와
+IO.Create.Generate	create|generate	생성|생성해
+IO.Create.Register	register|add entry	등록|등록해
+IO.Create.Copy	copy|duplicate	복제|복사해
+IO.Create.Record	record|log	기록|기록해
+IO.Update.Modify	update|edit|modify|patch|refactor	수정|수정해|패치해|리팩터링해
+IO.Update.Merge	merge|combine|integrate	병합|병합해|머지|머지해|통합
+IO.Update.Replace	replace|substitute	교체|교체해
+IO.Update.Sync	synchronize|sync	동기화|동기화해
+IO.Delete.Remove	delete|remove	삭제|삭제해
+IO.Delete.Release	release|detach	해제|해제해
+IO.Delete.Reset	reset|clear	초기화|초기화해
+IO.Delete.Expire	expire|mark expired	만료|만료해
+Action.Prepare.Bind	bind parameters|bind	파라미터 바인딩|바인딩
+Action.Prepare.Authorize	check permission|request permission	권한 확인|권한 요청
+Action.Prepare.Resource	allocate resources|reserve resources	자원 할당|자원 예약
+Action.Prepare.Plan	schedule|prepare execution	일정 예약|실행 준비
+Action.Execute.Invoke	run|execute|launch|kick off|reproduce	실행|실행해|킥오프|돌려줘|재현해
+Action.Execute.Transform	convert|transform	변환|변환해
+Action.Execute.Transfer	send|deliver|upload|push|publish	전송|발송해|업로드|푸쉬|푸시|게시
+Action.Execute.Delegate	delegate|assign	위임|할당해
+Action.Verify.Result	verify result|check result|validate result	결과 검증|결과 확인|결과 체크
+Action.Verify.State	verify state|check state	상태 검증|상태 확인
+Action.Verify.Contract	verify contract|check contract	계약 검증|계약 확인
+Action.Verify.SideEffect	check side effects|verify side effects	부작용 확인|부작용 검증
+Action.Recover.Retry	retry|rerun|retry execution	재시도|재실행|다시 돌려줘
+Action.Recover.Rollback	rollback|roll back|revert	원복|롤백|리버트|되돌려줘
+Action.Recover.Stop	stop|cancel	중단|취소해
+Action.Recover.Substitute	fallback|switch alternative	대체|대안 전환

@@ -1,0 +1,33 @@
+from RattleGenerated.Prelude use Bool, ℕ, cond, false, true, leb, ltb, ◌-◌
+abbrev pub replayable : ℕ → ℕ → ℕ → Bool
+replayable q cap r = cond (leb r q) (leb (q - r) cap) false
+
+abbrev pub generation : ℕ → ℕ
+generation age = cond (ltb age 250) 0 (cond (ltb age 2000) 1 (cond (ltb age 30000) 2 3))
+
+-- 0 idle, 1 sparse, 2 dense, 3 structural.
+abbrev pub strategy : ℕ → Bool → Bool → Bool → ℕ
+strategy bps changed previous structural =
+  cond structural 3 (cond changed (cond (ltb bps (cond previous 3000 5000)) 1 2) 0)
+
+abbrev pub collectable : ℕ → ℕ → ℕ → ℕ → Bool
+collectable seq committed age retention = cond (leb seq committed) (ltb retention age) false
+
+abbrev pub pressure_excess : ℕ → ℕ → ℕ
+pressure_excess retained budget = retained - budget
+
+abbrev pub choice_allowed : ℕ → ℕ → Bool
+choice_allowed count selected = cond (leb count 4) (ltb selected count) false
+
+abbrev pub permission_allowed : Bool → Bool → Bool → Bool
+permission_allowed allowed mutation authorized = cond allowed (cond mutation authorized true) false
+
+abbrev pub repeat_allowed : ℕ → ℕ → Bool
+repeat_allowed step_count total_count = cond (leb step_count 32) (leb total_count 128) false
+
+abbrev pub newer_snapshot : ℕ → ℕ → Bool
+newer_snapshot accepted incoming = ltb accepted incoming
+
+abbrev pub row_tile_changed : Bool → Bool → Bool → Bool
+row_tile_changed full row_changed tile_changed =
+  cond full true (cond row_changed tile_changed false)

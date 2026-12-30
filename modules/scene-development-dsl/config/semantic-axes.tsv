@@ -1,0 +1,36 @@
+# concept\trelation\taliases separated by |
+who.requester	synonym	내가|나는|나한테|i|me|for me|사용자가|user
+who.other	synonym	타인이|다른 사람이|친구가|someone else|another user|friend
+who.system	synonym	시스템이|컴퓨터가|system|the system
+who.agent	synonym	에이전트가|assistant|agent
+recipient.other	synonym	친구에게|타인에게|for my friend|for another user
+when.immediate	synonym	지금|즉시|now|immediately
+when.tomorrow	synonym	내일|tomorrow
+when.later	synonym	나중에|later
+where.browser	synonym	브라우저|브라우저에서|브라우저로|웹에서|browser|in browser|in the browser|via browser
+where.app	synonym	앱|앱에서|앱으로|app|in app|in the app
+where.terminal	synonym	터미널|터미널에서|터미널로|terminal|in terminal|in the terminal
+where.mac	synonym	맥에서|맥북에서|mac에서|on mac|on macos
+where.ios	synonym	아이폰에서|ios에서|on iphone|on ios
+where.android	synonym	안드로이드에서|on android
+where.windows	synonym	윈도우에서|on windows
+where.linux	synonym	리눅스에서|on linux
+what.stats	synonym	화면 상태|현재 화면 상태|장면 상태|scene status|screen status|scene stats
+what.node	synonym	객체|노드|object|node
+what.ref	synonym	그 객체|그 노드|that object|that node
+what.diff	synonym	변경사항|변경 사항|리비전|changes|revision
+what.youtube	synonym	유튜브|youtube|유튜브를|유튜브는
+how.read	synonym	조회|알려줘|알려주세요|보여줘|보여주세요|읽어줘|read|show|display|tell me
+how.execute	synonym	켜줘|켜주세요|열어줘|열어주세요|실행해|실행해줘|open|launch|start|run
+how.play	related	틀어줘|틀어주세요|play
+how.check	related	확인해|확인해줘|확인해주세요|check
+how.control	synonym	닫아줘|꺼줘|종료해|close|stop|quit
+how.create	synonym	생성해|만들어줘|create
+how.update	synonym	수정해|변경해|update
+how.delete	synonym	삭제해|지워줘|delete|remove
+why.music	synonym	음악 들으려고|음악을 들으려고|for music|to listen to music
+noise.polite	synonym	좀|부탁해|please|the
+noise.since	synonym	이후|부터|since
+noise.at	synonym	at
+when.am	synonym	오전|am
+when.pm	synonym	오후|pm
