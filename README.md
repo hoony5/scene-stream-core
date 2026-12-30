@@ -3,6 +3,7 @@
 **컴퓨터 인지형 AI 어시스턴트를 위한 로컬 우선 Rust 씬·이벤트 엔진.** 화면 변화와 현재 상태를 증분 관리하고, SQLite 또는 PostgreSQL에 기록합니다.
 
 - [한국어 STT 이관·설치 가이드 및 실제 성능 검증 기록](docs/stt-migration.ko.md) — TinyASR, Whisper, Qwen3-ASR의 한국어 문자 오류율·과업 성공률·지연·메모리와 현재 공개 설치 범위.
+- [OpenAI 동일 과업 A/B 평가](docs/openai-eval.ko.md) — 실제 Rust recorder 12쌍 사전 검증, 희소 변경 시 요청 본문 54.13% 감소(바이트, 모델 토큰·비용·성공률 미측정).
 - 기본 코어 설치: `python scripts/setup.py --backend sqlite --demo` (Rust 의존성 선확보 필요). PostgreSQL은 선택 설치입니다.
 - STT는 기본 비활성화. Whisper(Mac/Linux/Windows)와 Qwen(Windows x64)을 선택 설치할 수 있으며 모델·외부 바이너리는 저장소에 포함하지 않습니다.
 

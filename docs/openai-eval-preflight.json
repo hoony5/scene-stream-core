@@ -1,0 +1,416 @@
+{
+  "model_requested": "gpt-5.6-luna",
+  "price_date": "2026-12-30",
+  "price_source": "https://developers.openai.com/api/docs/models/gpt-5.6-luna",
+  "standard_usd_per_million": {
+    "input": "0.20",
+    "cached": "0.02",
+    "output": "1.20",
+    "cache_write": "0.25"
+  },
+  "seed": 20261230,
+  "nodes": 120,
+  "densities": [
+    1,
+    10,
+    100
+  ],
+  "pairs_planned": 12,
+  "max_output_tokens": 128,
+  "live": false,
+  "cases": [
+    {
+      "case_id": "1-0",
+      "density_percent": 1,
+      "rep": 0,
+      "candidate_ids": [
+        2,
+        20,
+        40,
+        113
+      ],
+      "criterion": "largest signed increase in x",
+      "target": -154,
+      "expected_id": 20,
+      "changed_nodes": 1,
+      "projection_sha256": "6384cab1d0664f35e5ee59914e282d682fee4d3afa058284f8ce2367f6893bc6",
+      "engine_input_bytes": {
+        "full": 5143,
+        "patch": 2596
+      },
+      "serialized_request_bytes": {
+        "full": 2060,
+        "patch": 940
+      }
+    },
+    {
+      "case_id": "1-1",
+      "density_percent": 1,
+      "rep": 1,
+      "candidate_ids": [
+        72,
+        97,
+        114,
+        116
+      ],
+      "criterion": "smallest absolute distance of current x from target",
+      "target": -104,
+      "expected_id": 97,
+      "changed_nodes": 1,
+      "projection_sha256": "8bb8f20e8280623148873eb9bd67f4c7edbd4115ddcc7e9af04b2f6c935ef0a0",
+      "engine_input_bytes": {
+        "full": 5124,
+        "patch": 2588
+      },
+      "serialized_request_bytes": {
+        "patch": 970,
+        "full": 2079
+      }
+    },
+    {
+      "case_id": "1-2",
+      "density_percent": 1,
+      "rep": 2,
+      "candidate_ids": [
+        5,
+        13,
+        20,
+        93
+      ],
+      "criterion": "largest current x",
+      "target": 29,
+      "expected_id": 13,
+      "changed_nodes": 1,
+      "projection_sha256": "01b1ea4dde107bac4c8881f98c23ec93c9c5f7718d7c9fdf1f635091f75a2bae",
+      "engine_input_bytes": {
+        "full": 5136,
+        "patch": 2594
+      },
+      "serialized_request_bytes": {
+        "full": 2043,
+        "patch": 928
+      }
+    },
+    {
+      "case_id": "1-3",
+      "density_percent": 1,
+      "rep": 3,
+      "candidate_ids": [
+        8,
+        22,
+        58,
+        77
+      ],
+      "criterion": "largest signed increase in x",
+      "target": 192,
+      "expected_id": 58,
+      "changed_nodes": 1,
+      "projection_sha256": "2b312bc960a593e1cbdf2443632d9aadab89e2eaa6d8f1feae6d50cc3944c744",
+      "engine_input_bytes": {
+        "full": 5126,
+        "patch": 2588
+      },
+      "serialized_request_bytes": {
+        "patch": 938,
+        "full": 2049
+      }
+    },
+    {
+      "case_id": "10-0",
+      "density_percent": 10,
+      "rep": 0,
+      "candidate_ids": [
+        4,
+        11,
+        23,
+        91
+      ],
+      "criterion": "largest signed increase in x",
+      "target": -213,
+      "expected_id": 4,
+      "changed_nodes": 12,
+      "projection_sha256": "e77457bb6ffedba9efa4da98f7af50fc416c2807bcd17ae788a072b63979191f",
+      "engine_input_bytes": {
+        "full": 5131,
+        "patch": 2825
+      },
+      "serialized_request_bytes": {
+        "full": 2052,
+        "patch": 1041
+      }
+    },
+    {
+      "case_id": "10-1",
+      "density_percent": 10,
+      "rep": 1,
+      "candidate_ids": [
+        23,
+        52,
+        103,
+        113
+      ],
+      "criterion": "smallest absolute distance of current x from target",
+      "target": -120,
+      "expected_id": 113,
+      "changed_nodes": 12,
+      "projection_sha256": "d1b9b09e767fdbd0e5bd96259599db1b015dba27ef3cc9d51a946bf2b802f2fd",
+      "engine_input_bytes": {
+        "full": 5131,
+        "patch": 2828
+      },
+      "serialized_request_bytes": {
+        "patch": 1076,
+        "full": 2084
+      }
+    },
+    {
+      "case_id": "10-2",
+      "density_percent": 10,
+      "rep": 2,
+      "candidate_ids": [
+        30,
+        72,
+        84,
+        106
+      ],
+      "criterion": "largest current x",
+      "target": -270,
+      "expected_id": 30,
+      "changed_nodes": 12,
+      "projection_sha256": "a6dd62080bce5c90a9596af8c7a5cb22c27cdcc93f643b25f490fa7f01165403",
+      "engine_input_bytes": {
+        "full": 5127,
+        "patch": 2822
+      },
+      "serialized_request_bytes": {
+        "full": 2045,
+        "patch": 1035
+      }
+    },
+    {
+      "case_id": "10-3",
+      "density_percent": 10,
+      "rep": 3,
+      "candidate_ids": [
+        9,
+        17,
+        72,
+        114
+      ],
+      "criterion": "largest signed increase in x",
+      "target": 95,
+      "expected_id": 114,
+      "changed_nodes": 12,
+      "projection_sha256": "414ce1cb30f5680239bbbb6f9190c882900938368af07dafa079125bada5ba49",
+      "engine_input_bytes": {
+        "full": 5132,
+        "patch": 2825
+      },
+      "serialized_request_bytes": {
+        "patch": 1042,
+        "full": 2054
+      }
+    },
+    {
+      "case_id": "100-0",
+      "density_percent": 100,
+      "rep": 0,
+      "candidate_ids": [
+        58,
+        72,
+        90,
+        103
+      ],
+      "criterion": "largest signed increase in x",
+      "target": -129,
+      "expected_id": 90,
+      "changed_nodes": 120,
+      "projection_sha256": "20e420a388ae1736ea6866e8f9ecfce7cf1a3b07c0a07c24a095b0abb0e62841",
+      "engine_input_bytes": {
+        "full": 5153,
+        "patch": 5155
+      },
+      "serialized_request_bytes": {
+        "full": 2067,
+        "patch": 2068
+      }
+    },
+    {
+      "case_id": "100-1",
+      "density_percent": 100,
+      "rep": 1,
+      "candidate_ids": [
+        32,
+        58,
+        76,
+        105
+      ],
+      "criterion": "smallest absolute distance of current x from target",
+      "target": 210,
+      "expected_id": 58,
+      "changed_nodes": 120,
+      "projection_sha256": "ee75db2d178ca09ecf69754cee1e0241132ea8c69a1cf71420faf541906f5079",
+      "engine_input_bytes": {
+        "full": 5126,
+        "patch": 5128
+      },
+      "serialized_request_bytes": {
+        "patch": 2081,
+        "full": 2080
+      }
+    },
+    {
+      "case_id": "100-2",
+      "density_percent": 100,
+      "rep": 2,
+      "candidate_ids": [
+        32,
+        40,
+        55,
+        71
+      ],
+      "criterion": "largest current x",
+      "target": -294,
+      "expected_id": 55,
+      "changed_nodes": 120,
+      "projection_sha256": "1e517d7c67ffa06cac9f89b79ae922fd50a06f96f1666ca0c9c44e08b1ccc0a3",
+      "engine_input_bytes": {
+        "full": 5134,
+        "patch": 5136
+      },
+      "serialized_request_bytes": {
+        "full": 2045,
+        "patch": 2046
+      }
+    },
+    {
+      "case_id": "100-3",
+      "density_percent": 100,
+      "rep": 3,
+      "candidate_ids": [
+        64,
+        67,
+        78,
+        99
+      ],
+      "criterion": "largest signed increase in x",
+      "target": -289,
+      "expected_id": 78,
+      "changed_nodes": 120,
+      "projection_sha256": "7f34b29069386c158fddb1f1862c7d449f4cee95c2d831b2b11d5329215a9ec3",
+      "engine_input_bytes": {
+        "full": 5139,
+        "patch": 5141
+      },
+      "serialized_request_bytes": {
+        "patch": 2060,
+        "full": 2059
+      }
+    }
+  ],
+  "rows": [],
+  "conservative_planned_cost_usd": "0.02620990",
+  "planned_calls": 24,
+  "abort_reason": null,
+  "summary": {
+    "full": {
+      "attempted": 0,
+      "successes": 0,
+      "usage_available": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cached_tokens": null,
+      "unmeasured_attempts": 0,
+      "estimated_cost_usd": null,
+      "estimated_cost_per_success_usd": null
+    },
+    "patch": {
+      "attempted": 0,
+      "successes": 0,
+      "usage_available": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cached_tokens": null,
+      "unmeasured_attempts": 0,
+      "estimated_cost_usd": null,
+      "estimated_cost_per_success_usd": null
+    }
+  },
+  "attempted_calls": 0,
+  "summary_by_density": {
+    "1": {
+      "full": {
+        "attempted": 0,
+        "successes": 0,
+        "usage_available": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cached_tokens": null,
+        "unmeasured_attempts": 0,
+        "estimated_cost_usd": null,
+        "estimated_cost_per_success_usd": null
+      },
+      "patch": {
+        "attempted": 0,
+        "successes": 0,
+        "usage_available": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cached_tokens": null,
+        "unmeasured_attempts": 0,
+        "estimated_cost_usd": null,
+        "estimated_cost_per_success_usd": null
+      }
+    },
+    "10": {
+      "full": {
+        "attempted": 0,
+        "successes": 0,
+        "usage_available": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cached_tokens": null,
+        "unmeasured_attempts": 0,
+        "estimated_cost_usd": null,
+        "estimated_cost_per_success_usd": null
+      },
+      "patch": {
+        "attempted": 0,
+        "successes": 0,
+        "usage_available": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cached_tokens": null,
+        "unmeasured_attempts": 0,
+        "estimated_cost_usd": null,
+        "estimated_cost_per_success_usd": null
+      }
+    },
+    "100": {
+      "full": {
+        "attempted": 0,
+        "successes": 0,
+        "usage_available": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cached_tokens": null,
+        "unmeasured_attempts": 0,
+        "estimated_cost_usd": null,
+        "estimated_cost_per_success_usd": null
+      },
+      "patch": {
+        "attempted": 0,
+        "successes": 0,
+        "usage_available": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cached_tokens": null,
+        "unmeasured_attempts": 0,
+        "estimated_cost_usd": null,
+        "estimated_cost_per_success_usd": null
+      }
+    }
+  },
+  "pair_count_measured": 0,
+  "pair_count_complete": 0
+}

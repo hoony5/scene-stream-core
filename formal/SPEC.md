@@ -966,3 +966,13 @@ The optional Qwen installer verifies its pinned ZIP (regular entries only,
 bounded expansion), model and license artifacts, locally compiles the project
 worker with MSVC and stages DLLs together; the receipt checks the worker,
 local DLLs and worker source digest before reuse. Qwen rejects other platforms.
+
+## FS-120 — Paired OpenAI evaluation
+
+Generate synthetic fixed-seed tasks and independently derive expected IDs. Verify
+full and patch recorder projection and event conservation before any API request.
+Use the same task, model and schema in each pair; alternate request order. API
+requests require explicit live opt-in and a process-local credential. Stop on
+unmeasured response or model mismatch; no retry, no real user scene data. Distinguish
+serialized bytes from token usage, partial attempts from measured pairs, and unknown
+usage/cost from zero. Public preflight must not claim model success.

@@ -177,3 +177,20 @@ R1은 UTF-8 BOM 처리 오류로 실패했다. R3의 초기 Whisper 의도 평�
 4절은 이전 개발본의 역사적 결과이며 원본 로그/시험 입력 미포함으로 독립 재현이 아직 불가능하다. 3절의 공개 설치 smoke는 `--stt-demo`로 재현 가능하며, 한국어 과거 평가 입력·장시간 실측 및 실제 마이크 검증 자료 공개는 남아 있다. 원본 사용자의 음성, 비공개 로그, 내부 구성, 외부 모델 바이너리는 그대로 공개하지 않는다.
 
 프로젝트 소스는 Apache-2.0이며 외부 라이브러리·모델은 해당 라이선스가 우선한다. [공개 범위](scope.md) · [검증 범위](verification.md) · [외부 의존성](../third-party/README.md).
+
+### TinyASR 독립 프로세스 이관 검증 (2026-12-30)
+
+Apache 코어에 GPL 라이브러리를 링크하거나 모델을 포함하지 않는 별도 프로세스 방식의 비공개 프로토타입을 macOS ARM64에서 확인했습니다. upstream [소스 고정 버전](https://github.com/dkaraush/tinyasr/tree/39021c5372df3d311c9968583c60331e03ab097b)(GPL-3.0-or-later), [모델 고정 버전](https://huggingface.co/TelegramMessenger/TinyASR/tree/7a22af6ecb5b28aab96afb92be6b528b079a4d7d)의 한국어 모델과 VAD 아티팩트가 일치했습니다.
+
+| 아티팩트 | 압축 SHA-256 |
+| --- | --- |
+| models/ko.tzf.gz | 90628502ceb88b0d06f7d47a0d01f2a2c5be7ff5df940050c8a58837396a24f0 |
+| models/silero_vad.onnx.gz | 4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13 |
+
+입력 계약: 16 kHz 모노 PCM16LE 최대 10초 → 별도 TinyASR 워커(한국어, CPU 2스레드, beam 4) → UTF-8 전사 텍스트. 실제 합성 입력 “화면 상태 알려줘”가 “화면 상태 알려줘.”로 전사됐으며 다음 공개 코어 명령에서 읽기 과업 및 정상 세션 종료를 확인했습니다.
+
+```sh
+target/setup/sqlite/scene-stream assist --text "화면 상태 알려줘." -- config/runtime.json --intents config/intent-ko.json
+```
+
+잘못된 홀수 바이트 PCM은 워커에서 거부되었습니다. 단일 합성 발화 Mac 검증이며 독립 워커의 Linux/Windows 설치 및 배포 검증은 미완료입니다. 위 명령은 텍스트 인입 계약의 예시이지 TinyASR 설치 명령이 아닙니다. 워커·GPL 소스·모델은 이 저장소에 배포하지 않으며, 자동 설치는 별도 라이선스와 배포 경계를 검토한 후 진행합니다. VAD 개별 권리 및 GPL 적용 범위에 대한 법률적 결론을 의미하지 않습니다.
