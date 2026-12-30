@@ -3,6 +3,7 @@
 **컴퓨터 인지형 AI 어시스턴트를 위한 로컬 우선 Rust 씬·이벤트 엔진.** 화면 변화와 현재 상태를 증분 관리하고, SQLite 또는 PostgreSQL에 기록합니다.
 
 - [한국어 STT 이관·설치 가이드 및 실제 성능 검증 기록](docs/stt-migration.ko.md) — TinyASR, Whisper, Qwen3-ASR의 한국어 문자 오류율·과업 성공률·지연·메모리와 현재 공개 설치 범위.
+- [영어 STT 실측 / English speech benchmark](docs/stt-english.ko.md) — Windows Whisper Base: 16 clean synthetic en-US inputs, WER 0/94, CER 0/466, Rust ingress/session close 16/16; 단일 합성 음색, 일반 정확도 보장 아님.
 - [OpenAI 동일 과업 A/B 평가](docs/openai-eval.ko.md) — 실제 Rust recorder 12쌍 사전 검증, 희소 변경 시 요청 본문 54.13% 감소(바이트, 모델 토큰·비용·성공률 미측정).
 - 기본 코어 설치: `python scripts/setup.py --backend sqlite --demo` (Rust 의존성 선확보 필요). PostgreSQL은 선택 설치입니다.
 - STT는 기본 비활성화. Whisper(Mac/Linux/Windows)와 Qwen(Windows x64)을 선택 설치할 수 있으며 모델·외부 바이너리는 저장소에 포함하지 않습니다.
@@ -118,6 +119,8 @@ TinyASR은 파일 입력의 정확도와 메모리 효율이 유망하나 Whispe
 **A local-first scene and event engine for computer-aware assistants.**
 
 Observe changes, maintain a bounded current scene, and query durable metadata without sending every frame to a remote model.
+
+**English evaluation:** [Reproducible English STT benchmark](docs/stt-english.ko.md) — 16 clean synthetic en-US samples; 0/94 word errors, 0/466 character errors; 16/16 Rust WAV-ingress/session-close checks. Limited synthetic file-input scope, not general human-speech accuracy or OpenAI task success.
 
 ![Actual recording and query results on SQLite and PostgreSQL](docs/demo-results.svg)
 
