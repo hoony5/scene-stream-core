@@ -240,6 +240,7 @@ def main():
                     break
     print(json.dumps(report["summary"]),flush=True)
     print("planned",report["planned_calls"],"attempted",report["attempted_calls"],"pairs",report["pair_count_complete"],"budget guard",upper,flush=True)
+    return 2 if a.live and (report["abort_reason"] is not None or report["pair_count_measured"] != report["pairs_planned"]) else 0
 
 if __name__=="__main__":
-    main()
+    raise SystemExit(main())
