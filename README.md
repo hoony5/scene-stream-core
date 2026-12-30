@@ -1,5 +1,14 @@
 # Scene Stream
 
+**컴퓨터 인지형 AI 어시스턴트를 위한 로컬 우선 Rust 씬·이벤트 엔진.** 화면 변화와 현재 상태를 증분 관리하고, SQLite 또는 PostgreSQL에 기록합니다.
+
+- [한국어 STT 이관·설치 가이드 및 실제 성능 검증 기록](docs/stt-migration.ko.md) — TinyASR, Whisper, Qwen3-ASR의 한국어 문자 오류율·과업 성공률·지연·메모리와 현재 공개 설치 범위.
+- 기본 코어 설치: `python scripts/setup.py --backend sqlite --demo` (Rust 의존성 선확보 필요). PostgreSQL은 선택 설치입니다.
+- STT 네이티브 어댑터/모델은 별도 이관 대상이며 공개 기본 패키지에 포함되어 있지 않습니다.
+
+---
+
+
 **A local-first scene and event engine for computer-aware assistants.**
 
 Observe changes, maintain a bounded current scene, and query durable metadata without sending every frame to a remote model.
