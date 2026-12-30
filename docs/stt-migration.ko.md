@@ -179,7 +179,7 @@ R1은 UTF-8 BOM 처리 오류로 실패했다. R3의 초기 Whisper 의도 평�
 | TinyASR worker 공개 이관 / 통합 회귀 | 독립 GPL 패키지 3 OS 검증 완료; 코어에는 텍스트만 전달 |
 | Linux STT 실측 | Debian WSL2 네이티브 CPU 전사 및 Rust 연결 통과; bare metal 미검증 |
 | 물리 마이크·사람 발화·환경별 장시간 검증 | 미완료 |
-| 원문 라이선스·모델 출처·재배포 범위 | Whisper MIT, Qwen/audio.cpp Apache-2.0 원문 및 출처 확인; TinyASR 소스·모델 GPL 원문 확보, 별도 패키지; VAD 구성 요소 권리 별도 검토 |
+| 원문 라이선스·모델 출처·재배포 범위 | Whisper MIT, Qwen/audio.cpp Apache-2.0 원문 및 출처 확인; TinyASR 소스·ASR 모델 GPL, 별도 패키지; Silero VAD v6.3 MIT 원본 및 바이트 동일성 검증 완료; 결합·재배포 법률 검토는 별도 |
 | 익명 합성 평가 자료/측정 원장 공개 | 미포함 |
 | OpenAI 실제 모델 토큰·비용·성공률 A/B | 이 문서에서는 미검증, STT 지표와 별개 |
 
@@ -206,7 +206,7 @@ target/setup/sqlite/scene-stream assist --text "화면 상태 알려줘." -- con
 
 ### TinyASR 독립 설치 최종 검증 (2026-12-30)
 
-[GPL 동반 패키지 공개 main](https://github.com/hoony5/scene-stream-tinyasr) · [실측 원장](https://github.com/hoony5/scene-stream-tinyasr/blob/main/docs/verification.json) · 설치 코드 검증 커밋 `3cd192d`, 공개 증거 커밋 `e63be8e`.
+[GPL 동반 패키지 공개 main](https://github.com/hoony5/scene-stream-tinyasr) · [실측 원장](https://github.com/hoony5/scene-stream-tinyasr/blob/main/docs/verification.json) · 설치 코드 검증 커밋 `3cd192d`, 공개 증거 커밋 `e63be8e`. VAD 라이선스 검증 커밋 `ed1d0b0`.
 
 | 환경 | 신규 다운로드/빌드 | 공통 WAV 전사 및 코어 읽기 과업 | 전사 경로 ms | 추가 clean CER |
 | --- | --- | --- | ---: | --- |
@@ -215,3 +215,12 @@ target/setup/sqlite/scene-stream assist --text "화면 상태 알려줘." -- con
 | Windows AMD64 MSVC | 통과 | 일치 / verified / 정상 종료 | 2,562.68 | 0/115 (6개) |
 
 공통 SHA-256 WAV 한 개를 동일하게 실행(16 kHz mono PCM16, CPU 2 threads, beam 4). 추가 clean 6개 동일 입력의 중앙 전사 경로 Windows 1,161.55 ms, Linux 580.59 ms. Python 시작, 설치 파일 해시 검증, WAV 처리, 모델 로드와 추론을 포함하며 코어 실행 시간은 제외한다. 각 조건 단일 cold-path 실행이므로 장비 비교나 일반 정확도 보장은 아니다. 4개 부정 경계(잘못된 PCM, 다운로드 미승인, WAV rate, 손상 SHA-256 검사)를 3 OS 모두 통과했다. 초기 Linux에 curl이 없어서 Python TLS 검증 폴백을 구현했고, 최종 세 OS에서 실제 신규 설치를 검증했다. 데이터 파일은 배포하지 않으며 입력별 해시·채점 결과를 공개했다. 기존 Whisper/Qwen 설치와 원래 Apache 코어 실행 코드는 변경하지 않았다.
+
+
+### Silero VAD 원본 라이선스 최종 검증 (2026-12-30)
+
+기존 TinyASR 설치기에서 내려받은 gzip, 압축 해제 ONNX, 공식 Silero VAD v6.3 Git 원본을 비교했다. 공식 모델 변경 커밋 `57053ec6ef95ab4704d380e3ff5b98c2f093586c`과 v6.3 태그 커밋의 Git blob이 동일하다. 실제 설치 파일과 공식 ONNX는 2,204,103 B, SHA-256 `f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31`, 바이트 일치까지 확인했다.
+
+공식 커밋 LICENSE 및 README 본문은 MIT, pinned TinyASR README도 Silero VAD MIT임을 명시한다. 배지 대체 텍스트의 불일치와 앞선 v6.2.3에 대한 유지보수자의 MIT 응답도 [검증 기록](https://github.com/hoony5/scene-stream-tinyasr/blob/main/docs/vad-license.ko.md)에 남겼다. [MIT 원문](https://github.com/hoony5/scene-stream-tinyasr/blob/main/LICENSES/Silero-VAD-MIT.txt)과 [기계 판독 원장](https://github.com/hoony5/scene-stream-tinyasr/blob/main/docs/vad-license-evidence.json)은 별도 GPL 동반 저장소에 보관한다. Apache 코어에 GPL 코드·VAD 모델·ASR 모델을 추가하지 않았다. 고정 TinyASR 소스·ASR 모델의 GPL 조건과 Silero MIT를 구별하며, 별도 프로세스가 결합 저작물 여부에 대한 법률적 결론이라는 주장을 하지 않는다.
+
+문서·고지만 갱신했으며 이전 3 OS 검증 대상 설치기·모델·코어 실행 코드는 변경하지 않았다.

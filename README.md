@@ -107,7 +107,7 @@ TinyASR은 파일 입력의 정확도와 메모리 효율이 유망하나 Whispe
 | macOS 과업 중심 음성 | Whisper Base + 어휘 힌트 | 과거 실측, 공개 통합 재검증 필요 |
 | 메모리 여유가 있는 한국어 입력 | Qwen3-ASR Q8 | Windows Q8 선택 설치 및 실제 전사 통과 |
 
-권장 후보는 시험 범위 내 선택입니다. 다운로드는 명시적 opt-in이며 자동 활성화되지 않습니다. TinyASR 구성 요소별 권리 검토·라이브 연동, Qwen 비Windows 통합, 물리 마이크 및 사람 발화 장시간 시험, 이전 한국어 평가 자료 공개는 남아 있습니다.
+권장 후보는 시험 범위 내 선택입니다. 다운로드는 명시적 opt-in이며 자동 활성화되지 않습니다. TinyASR의 Silero VAD는 공식 v6.3 ONNX와 바이트 단위로 일치하며 MIT 원문을 별도 GPL 패키지에 보존했습니다. [VAD 출처·라이선스 검증](https://github.com/hoony5/scene-stream-tinyasr/blob/main/docs/vad-license.ko.md). TinyASR 라이브 연동, Qwen 비Windows 통합, 물리 마이크 및 사람 발화 장시간 시험, 이전 한국어 평가 자료 공개와 결합·재배포 범위의 법률 검토는 별도입니다.
 
 [한국어 STT 설치·이관 가이드 / 전체 시험 결과 및 한계](docs/stt-migration.ko.md)
 
