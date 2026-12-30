@@ -976,3 +976,15 @@ requests require explicit live opt-in and a process-local credential. Stop on
 unmeasured response or model mismatch; no retry, no real user scene data. Distinguish
 serialized bytes from token usage, partial attempts from measured pairs, and unknown
 usage/cost from zero. Public preflight must not claim model success.
+
+## FS-121 — Independent GPL STT companion boundary
+
+The optional TinyASR worker is built in the separate GPL companion repository.
+Never link or redistribute it, its upstream source, or weights in the Apache
+core. Explicit downloads use pinned source/model sizes and hashes, preserve
+upstream notices, verify decompressed models, and expose only a completed
+local install. Accept bounded PCM16 mono input or an independently validated
+16 kHz PCM16 WAV; output UTF-8 transcript without action authority. Core text
+entry preserves existing intent verification and permission checks. Any
+missing/corrupt artifact or incompatible audio fails closed. This boundary
+records operational separation, not a legal determination of license scope.

@@ -2,7 +2,7 @@
 
 한국어 우선 · 2026-12-30 · FS-119 선택형 STT 설치 갱신
 
-Scene Stream의 STT는 음성 입력을 텍스트로 바꿔 기존 Rust 어시스턴트 런타임에 전달하는 선택 기능이다. 음성 합성(TTS)은 별개다. 이 문서는 개발본에서 실제 수행한 시험의 요약과 현재 공개본에 연결할 수 있는 경로를 제공한다. **Whisper 3개 모델 × 3개 OS 및 Windows Qwen Q8을 실제 설치·실행 검증했다.** TinyASR 및 다른 네이티브 어댑터는 아직 이관 대상이다.
+Scene Stream의 STT는 음성 입력을 텍스트로 바꿔 기존 Rust 어시스턴트 런타임에 전달하는 선택 기능이다. 음성 합성(TTS)은 별개다. 이 문서는 개발본에서 실제 수행한 시험의 요약과 현재 공개본에 연결할 수 있는 경로를 제공한다. **Whisper 3개 모델 × 3개 OS 및 Windows Qwen Q8을 실제 설치·실행 검증했다.** TinyASR은 별도 GPL 패키지에서 macOS/Linux/Windows 설치와 텍스트 연결을 검증했다. 다른 네이티브 어댑터는 여전히 이관 대상이다.
 
 ## 1. 공개 범위 및 이관 지도
 
@@ -12,7 +12,7 @@ Scene Stream의 STT는 음성 입력을 텍스트로 바꿔 기존 Rust 어시�
 | 텍스트 → 어시스턴트 | `assist --text` 포함 | STT와 독립적으로 확인 |
 | Whisper CLI / resident server | CLI 선택 설치 제공, 바이너리·모델은 외부 다운로드·로컬 빌드 | `--stt whisper`; resident는 별도 설정 |
 | Windows audio.cpp worker | 프로젝트 소유 `native/windows/Audio.cpp`와 CMake 빌드 포함, 외부 DLL·모델 미포함 | `--stt qwen` (Windows x64) |
-| TinyASR | 격리 검증 프로토타입, 공개 설치 패키지 미포함 | 전용 adapter/worker 포팅 및 재검증 필요 |
+| TinyASR | [독립 GPL 설치 패키지](https://github.com/hoony5/scene-stream-tinyasr) | 3 OS 다운로드·빌드·한국어 전사·텍스트 연동 통과 |
 | 마이크·Apple 음성 어댑터 | 완성된 네이티브 설치 패키지 미포함 | 운영체제별 권한 및 실제 마이크 검증 필요 |
 | SQLite / PostgreSQL | 공개 코어에서 선택 설치 가능 | STT와 독립적; 어시스턴트 로컬 상태는 SQLite 유지 |
 
@@ -93,7 +93,7 @@ Qwen 모델은 Q8 단일 모델이며 `--stt-model q8`을 명시해도 된다. �
 
 Worker 계약: `worker asr MODEL LANG`, stdin은 16 kHz mono PCM16 raw samples, stdout은 UTF-8 텍스트. Rust는 90초 제한과 출력 크기 제한을 적용하며 실패는 오류로 처리한다. 별도의 worker 없이 위 명령이 동작한다고 가정해서는 안 된다.
 
-### 2.3 TinyASR 이관 후보
+### 2.3 TinyASR 독립 설치
 
 개발 당시 시험한 원본 식별자:
 
@@ -102,7 +102,16 @@ Worker 계약: `worker asr MODEL LANG`, stdin은 16 kHz mono PCM16 raw samples, 
 - 시험에 사용한 압축 해제 모델 `ko.tzf` SHA-256: `e35c44fd5da9f41daed7a7a2f18ef5cf3c00946a828de698258a28dce367dc4b`
 - 시험 VAD `silero_vad.onnx` SHA-256: `f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31`
 
-소스와 모델의 고정 원문 라이선스가 모두 GPL-3.0임을 확인했다. Apache-2.0 코어에 통합 재배포한다는 의미로 해석하지 않고 독립 외부 어댑터의 배포·권리 검토를 별도로 진행한다. VAD 라이선스와 포팅 검증도 남아 있어 현재 setup.py의 `--stt` 선택에는 TinyASR이 없다.
+소스(GPL-3.0-or-later), 모델 저장소(GPL-3.0)의 고정 원문을 확보하고, [독립 저장소](https://github.com/hoony5/scene-stream-tinyasr)에서 로컬 빌드 및 모델 다운로드를 제공한다. Apache 코어의 `--stt` 선택에는 TinyASR을 추가하지 않고 텍스트 계약으로 연결한다. 별도 프로세스 방식은 구성 요소별 권리 및 라이선스 적용 범위의 법률적 결론을 의미하지 않는다.
+
+```sh
+git clone https://github.com/hoony5/scene-stream-tinyasr.git
+cd scene-stream-tinyasr
+python3 setup.py --download
+python3 setup.py --wav sample.wav
+```
+
+Windows는 x64 Developer PowerShell에서 `python` 사용. Rust/Cargo, 네이티브 링커 및 HTTPS 인증서 검증이 필요하다. 원문 설치 및 실측 방법은 독립 저장소 README 참조. 코어에 결과를 전달할 때에는 기존 `assist --text` 명령을 사용한다.
 
 ## 3. 공개 설치본 실측
 
@@ -157,7 +166,7 @@ R1은 UTF-8 BOM 처리 오류로 실패했다. R3의 초기 Whisper 의도 평�
 ## 5. 권장 운영 및 남은 작업
 
 - **기본값:** STT 없이도 코어 설치·실행 가능. STT는 명시적 opt-in으로 유지. `--stt whisper` 또는 Windows `--stt qwen` 선택 후 다운로드는 별도 승인 옵션으로 제공.
-- **경량 후보:** 한국어 Windows 파일 입력 TinyASR. 라이브 최종 지연 및 물리 마이크 품질 개선이 선행되어야 한다.
+- **경량 후보:** 한국어 파일 입력 TinyASR(별도 GPL 패키지, 3 OS). 라이브 최종 지연 및 물리 마이크 품질 개선이 선행되어야 한다.
 - **호환성 후보:** Whisper. macOS에서는 base + 제한적 어휘 힌트가 시험상 유용했으나 과업별 재검증이 필요하다.
 - **품질/메모리 절충 후보:** Qwen3-ASR. 메모리 여유와 모델 권리를 확인 후 선택.
 - **보안:** 로컬 파일/모델/worker 경로를 명시하고 사용자 동의 없이 마이크나 원격 전사를 활성화하지 않는다. STT 텍스트를 실행 권한으로 해석하지 않는다. 신뢰하지 않는 명령은 확인 단계로 보낸다.
@@ -167,10 +176,10 @@ R1은 UTF-8 BOM 처리 오류로 실패했다. R3의 초기 Whisper 의도 평�
 | 공개 Rust 입력 계약 | 소스 확인 |
 | 과거 Windows/macOS 합성음성 시험 | 개발본 실측 확인 |
 | STT 전용 설치 선택 및 모델 다운로드 검증 | Whisper 3 OS × 3 모델, Qwen Windows x64 Q8 통과 |
-| TinyASR worker 공개 이관 / 통합 회귀 | 미완료 |
+| TinyASR worker 공개 이관 / 통합 회귀 | 독립 GPL 패키지 3 OS 검증 완료; 코어에는 텍스트만 전달 |
 | Linux STT 실측 | Debian WSL2 네이티브 CPU 전사 및 Rust 연결 통과; bare metal 미검증 |
 | 물리 마이크·사람 발화·환경별 장시간 검증 | 미완료 |
-| 원문 라이선스·모델 출처·재배포 범위 | Whisper MIT, Qwen/audio.cpp Apache-2.0 원문 및 출처 확인; TinyASR GPL-3.0 별도 검토 |
+| 원문 라이선스·모델 출처·재배포 범위 | Whisper MIT, Qwen/audio.cpp Apache-2.0 원문 및 출처 확인; TinyASR 소스·모델 GPL 원문 확보, 별도 패키지; VAD 구성 요소 권리 별도 검토 |
 | 익명 합성 평가 자료/측정 원장 공개 | 미포함 |
 | OpenAI 실제 모델 토큰·비용·성공률 A/B | 이 문서에서는 미검증, STT 지표와 별개 |
 
@@ -178,7 +187,7 @@ R1은 UTF-8 BOM 처리 오류로 실패했다. R3의 초기 Whisper 의도 평�
 
 프로젝트 소스는 Apache-2.0이며 외부 라이브러리·모델은 해당 라이선스가 우선한다. [공개 범위](scope.md) · [검증 범위](verification.md) · [외부 의존성](../third-party/README.md).
 
-### TinyASR 독립 프로세스 이관 검증 (2026-12-30)
+### TinyASR 독립 프로세스 초기 검증 (2026-12-30)
 
 Apache 코어에 GPL 라이브러리를 링크하거나 모델을 포함하지 않는 별도 프로세스 방식의 비공개 프로토타입을 macOS ARM64에서 확인했습니다. upstream [소스 고정 버전](https://github.com/dkaraush/tinyasr/tree/39021c5372df3d311c9968583c60331e03ab097b)(GPL-3.0-or-later), [모델 고정 버전](https://huggingface.co/TelegramMessenger/TinyASR/tree/7a22af6ecb5b28aab96afb92be6b528b079a4d7d)의 한국어 모델과 VAD 아티팩트가 일치했습니다.
 
@@ -193,4 +202,16 @@ Apache 코어에 GPL 라이브러리를 링크하거나 모델을 포함하지 �
 target/setup/sqlite/scene-stream assist --text "화면 상태 알려줘." -- config/runtime.json --intents config/intent-ko.json
 ```
 
-잘못된 홀수 바이트 PCM은 워커에서 거부되었습니다. 단일 합성 발화 Mac 검증이며 독립 워커의 Linux/Windows 설치 및 배포 검증은 미완료입니다. 위 명령은 텍스트 인입 계약의 예시이지 TinyASR 설치 명령이 아닙니다. 워커·GPL 소스·모델은 이 저장소에 배포하지 않으며, 자동 설치는 별도 라이선스와 배포 경계를 검토한 후 진행합니다. VAD 개별 권리 및 GPL 적용 범위에 대한 법률적 결론을 의미하지 않습니다.
+잘못된 홀수 바이트 PCM은 워커에서 거부되었습니다. 초기 Mac 프로토타입 후속으로 아래 독립 설치 및 동일 입력 검증을 완료했습니다.
+
+### TinyASR 독립 설치 최종 검증 (2026-12-30)
+
+[GPL 동반 패키지 공개 main](https://github.com/hoony5/scene-stream-tinyasr) · [실측 원장](https://github.com/hoony5/scene-stream-tinyasr/blob/main/docs/verification.json) · 설치 코드 검증 커밋 `3cd192d`, 공개 증거 커밋 `e63be8e`.
+
+| 환경 | 신규 다운로드/빌드 | 공통 WAV 전사 및 코어 읽기 과업 | 전사 경로 ms | 추가 clean CER |
+| --- | --- | --- | ---: | --- |
+| macOS ARM64 | 통과 | 일치 / verified / 정상 종료 | 1,248.32 | 미측정 |
+| Linux x86_64 Debian WSL2 | 통과 (Python HTTPS) | 일치 / verified / 정상 종료 | 595.66 | 0/115 (6개) |
+| Windows AMD64 MSVC | 통과 | 일치 / verified / 정상 종료 | 2,562.68 | 0/115 (6개) |
+
+공통 SHA-256 WAV 한 개를 동일하게 실행(16 kHz mono PCM16, CPU 2 threads, beam 4). 추가 clean 6개 동일 입력의 중앙 전사 경로 Windows 1,161.55 ms, Linux 580.59 ms. Python 시작, 설치 파일 해시 검증, WAV 처리, 모델 로드와 추론을 포함하며 코어 실행 시간은 제외한다. 각 조건 단일 cold-path 실행이므로 장비 비교나 일반 정확도 보장은 아니다. 4개 부정 경계(잘못된 PCM, 다운로드 미승인, WAV rate, 손상 SHA-256 검사)를 3 OS 모두 통과했다. 초기 Linux에 curl이 없어서 Python TLS 검증 폴백을 구현했고, 최종 세 OS에서 실제 신규 설치를 검증했다. 데이터 파일은 배포하지 않으며 입력별 해시·채점 결과를 공개했다. 기존 Whisper/Qwen 설치와 원래 Apache 코어 실행 코드는 변경하지 않았다.

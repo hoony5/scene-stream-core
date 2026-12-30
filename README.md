@@ -30,7 +30,20 @@ Windows x64 Qwen3-ASR 0.6B Q8 (약 1.15 GB, MSVC/CMake 필요):
 python scripts/setup.py --backend sqlite --stt qwen --stt-download --stt-demo
 ```
 
-Qwen은 Windows 전용이며 `--stt-model q8`은 선택적으로 명시할 수 있습니다. TinyASR GPL-3.0 소스·모델은 외부 분리 및 권리 검토 전까지 자동 설치하지 않습니다.
+Qwen은 Windows 전용이며 `--stt-model q8`은 선택적으로 명시할 수 있습니다.
+
+### 경량 한국어 STT · TinyASR (별도 GPL 동반 패키지)
+
+[Scene Stream TinyASR](https://github.com/hoony5/scene-stream-tinyasr)은 GPL-3.0-or-later로 독립 설치합니다. 코어의 Apache-2.0 코드에 TinyASR을 링크하거나 모델·바이너리를 포함하지 않습니다. macOS/Linux는 다음 명령으로 설치합니다(Windows는 x64 Developer PowerShell에서 `python3` 대신 `python` 사용).
+
+```sh
+git clone https://github.com/hoony5/scene-stream-tinyasr.git
+cd scene-stream-tinyasr
+python3 setup.py --download
+python3 setup.py --wav sample.wav
+```
+
+27개 고정 파일과 한국어 모델/VAD 해시를 검증하며 약 40.57 MB를 다운로드합니다. 동일 한국어 합성 WAV 전사 및 코어 읽기 과업은 macOS ARM64, Debian Linux x64(WSL2), Windows AMD64에서 **3/3 통과**했습니다. Windows/Linux의 추가 clean 6개 합성 발화(115자)에서 각각 CER 0/115 = 0%였습니다. 작은 표본 및 파일 입력 결과이며 실제 사람 발화·마이크·장시간 성능은 미검증입니다. [별도 패키지 실측 원장](https://github.com/hoony5/scene-stream-tinyasr/blob/main/docs/verification.json).
 
 ### 공개 설치본 실측 (2026-12-30)
 
@@ -90,11 +103,11 @@ TinyASR은 파일 입력의 정확도와 메모리 효율이 유망하나 Whispe
 | --- | --- | --- |
 | 음성 없이 화면/상태 처리 | Rust 코어 + SQLite 기본 | 설치 및 회귀 검증 완료 |
 | 범용 로컬 STT 연동 | Whisper CLI / resident | Whisper CLI 선택 설치 3 OS 통과; resident는 별도 구성 |
-| 경량 한국어 파일 입력 | TinyASR | GPL-3.0 분리 검토·어댑터 이관 필요 |
+| 경량 한국어 파일 입력 | TinyASR | 독립 GPL 패키지 설치 및 코어 연결 3 OS 통과 |
 | macOS 과업 중심 음성 | Whisper Base + 어휘 힌트 | 과거 실측, 공개 통합 재검증 필요 |
 | 메모리 여유가 있는 한국어 입력 | Qwen3-ASR Q8 | Windows Q8 선택 설치 및 실제 전사 통과 |
 
-권장 후보는 시험 범위 내 선택입니다. 다운로드는 명시적 opt-in이며 자동 활성화되지 않습니다. TinyASR 권리·어댑터 검토, Qwen 비Windows 통합, 물리 마이크 및 사람 발화 장시간 시험, 이전 한국어 평가 자료 공개는 남아 있습니다.
+권장 후보는 시험 범위 내 선택입니다. 다운로드는 명시적 opt-in이며 자동 활성화되지 않습니다. TinyASR 구성 요소별 권리 검토·라이브 연동, Qwen 비Windows 통합, 물리 마이크 및 사람 발화 장시간 시험, 이전 한국어 평가 자료 공개는 남아 있습니다.
 
 [한국어 STT 설치·이관 가이드 / 전체 시험 결과 및 한계](docs/stt-migration.ko.md)
 
