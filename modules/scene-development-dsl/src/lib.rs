@@ -142,10 +142,9 @@ pub(crate) fn reduction_slot(text: &str) -> Option<ReductionSlot<'_>> {
     }
     let (comparison, threshold) = if let Some(n) = tail.strip_prefix("greater than ") {
         ("greater than", n)
-    } else if let Some(n) = tail.strip_prefix("less than ") {
-        ("less than", n)
     } else {
-        return None;
+        let n = tail.strip_prefix("less than ")?;
+        ("less than", n)
     };
     if !(-99999..=99999).contains(&threshold.parse::<i64>().ok()?) {
         return None;
