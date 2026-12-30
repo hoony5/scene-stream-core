@@ -1,8 +1,8 @@
 # STT(음성 → 텍스트) 이관 및 설치 가이드
 
-한국어 우선 · 2026-12-30 · 공개 코어 기준 `7bb814bcdc033e27f9364bfd851dbb10a339cc28`
+한국어 우선 · 2026-12-30 · FS-119 선택형 STT 설치 갱신
 
-Scene Stream의 STT는 음성 입력을 텍스트로 바꿔 기존 Rust 어시스턴트 런타임에 전달하는 선택 기능이다. 음성 합성(TTS)은 별개다. 이 문서는 개발본에서 실제 수행한 시험의 요약과 현재 공개본에 연결할 수 있는 경로를 제공한다. **공개본에서 모든 STT 엔진이 설치·실행 검증되었다는 의미는 아니다.**
+Scene Stream의 STT는 음성 입력을 텍스트로 바꿔 기존 Rust 어시스턴트 런타임에 전달하는 선택 기능이다. 음성 합성(TTS)은 별개다. 이 문서는 개발본에서 실제 수행한 시험의 요약과 현재 공개본에 연결할 수 있는 경로를 제공한다. **Whisper 3개 모델 × 3개 OS 및 Windows Qwen Q8을 실제 설치·실행 검증했다.** TinyASR 및 다른 네이티브 어댑터는 아직 이관 대상이다.
 
 ## 1. 공개 범위 및 이관 지도
 
@@ -10,8 +10,8 @@ Scene Stream의 STT는 음성 입력을 텍스트로 바꿔 기존 Rust 어시�
 | --- | --- | --- |
 | Rust 음성 입력·검증 | `src/assist.rs`, `src/speech.rs` 포함 | 기존 엔진 유지 |
 | 텍스트 → 어시스턴트 | `assist --text` 포함 | STT와 독립적으로 확인 |
-| Whisper CLI / resident server | 호출 계약 포함, 바이너리·모델 미포함 | 외부 설치 후 절대경로 지정 |
-| Windows audio.cpp worker | 호출 계약 포함, 네이티브 worker·DLL 미포함 | 개발본의 `native/windows/Audio.cpp`, `native/windows/build-audio.cmd`를 권리·의존성 확인 후 별도 이관 |
+| Whisper CLI / resident server | CLI 선택 설치 제공, 바이너리·모델은 외부 다운로드·로컬 빌드 | `--stt whisper`; resident는 별도 설정 |
+| Windows audio.cpp worker | 프로젝트 소유 `native/windows/Audio.cpp`와 CMake 빌드 포함, 외부 DLL·모델 미포함 | `--stt qwen` (Windows x64) |
 | TinyASR | 격리 검증 프로토타입, 공개 설치 패키지 미포함 | 전용 adapter/worker 포팅 및 재검증 필요 |
 | 마이크·Apple 음성 어댑터 | 완성된 네이티브 설치 패키지 미포함 | 운영체제별 권한 및 실제 마이크 검증 필요 |
 | SQLite / PostgreSQL | 공개 코어에서 선택 설치 가능 | STT와 독립적; 어시스턴트 로컬 상태는 SQLite 유지 |
@@ -27,7 +27,7 @@ flowchart LR
 
 ## 2. 현재 가능한 설치 및 연결
 
-코어 설치는 [README](../README.md)의 사전조건을 따른다. 아래 명령은 외부 STT 설치를 자동으로 수행하지 않는다.
+코어 설치는 [README](../README.md)의 사전조건을 따른다. STT는 기본 비활성화이며 다음 기존 코어 명령은 모델을 다운로드하지 않는다.
 
 ```sh
 cargo fetch --locked
@@ -42,9 +42,18 @@ STT 없이 먼저 코어를 확인한다. Windows에서는 실행 파일 이름�
 target/setup/sqlite/scene-stream assist --text "테스트 명령" -- /absolute/path/runtime-config.json
 ```
 
-### 2.1 Whisper: Windows / macOS / Linux 연결 후보
+### 2.1 Whisper: Windows / macOS / Linux 선택 설치
 
-[whisper.cpp](https://github.com/ggml-org/whisper.cpp)의 실행 파일과 호환 모델을 공식 배포 경로에서 별도 확보한다. 개발본 macOS 시험에서는 v1.9.6을 사용했다. 해당 버전의 빌드 안내와 모델별 라이선스를 확인한다. 다음은 공개 소스에 존재하는 명령 계약 예시이며 신규 공개 설치본의 OS별 실측 재검증은 별도 필요하다.
+[whisper.cpp v1.9.6](https://github.com/ggml-org/whisper.cpp/tree/96ec4d9823e9d0211944172da35f9f29134af990) 소스와 [공식 GGML 모델](https://huggingface.co/ggerganov/whisper.cpp/tree/5359861c739e955e79d9a303bcbc70fb988958b1)을 고정된 크기·SHA-256으로 확보하고 네이티브 CPU worker를 로컬에서 빌드한다. CMake, 컴파일러 및 생성기에 필요한 도구(Unix Make 또는 Ninja, Windows MSVC)가 설치되어야 한다. x86-64 시험 CPU는 AVX2 지원. Python 3.10+ 필요.
+
+```sh
+cargo fetch --locked
+python scripts/setup.py --backend sqlite --stt whisper --stt-model base --stt-download --demo --stt-demo
+```
+
+`--stt-model tiny|base|small`을 선택한다. Linux와 macOS에서는 일반적으로 `python3`를 사용한다. macOS Python 설치본에 기본 CA 인증서가 없다면 검증된 시스템 인증서 경로가 존재하는 경우 `SSL_CERT_FILE=/etc/ssl/cert.pem python3 ...`로 지정한다. TLS 검증을 비활성화하지 않는다.
+
+`--stt-download`가 없으면 캐시된 검증 아티팩트만 사용하고 다운로드하지 않는다. `--target-dir PATH`로 볼륨을 선택한다. 해시 오류는 즉시 실패하며 손상 캐시를 자동 덮어쓰지 않는다. 성공 시 JSON에 절대경로 `executable`, `model_path`가 나오므로 아래 명령에 명시한다.
 
 ```sh
 target/setup/sqlite/scene-stream assist \
@@ -64,9 +73,15 @@ ffmpeg -i input.wav -ac 1 -ar 16000 -c:a pcm_s16le prepared.wav
 
 ### 2.2 Windows audio.cpp / Qwen3-ASR
 
-개발 당시 사용한 [audio.cpp v0.9.9](https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.9) Windows x64 CPU C API 아카이브의 SHA-256은 `c840d7ec02983597be12f9362af2d3552f7353795788d3b5504f2059496e7fe8`였다. 이관할 worker는 x64 MSVC로 빌드하고 의존 DLL과 원문 라이선스를 함께 검증한다. 개발본의 Q8 모델 식별자는 `qwen3-asr-0.6b-q8_0.gguf` (1,151,279,968 bytes, SHA-256 `5c53bbb9a6b2ade85c16c290c560658ca18b78a23c323378528f1f945683fcbe`)이다. 모델의 배포 권리와 정확한 원본 다운로드 경로 확인 전에는 공개본에서 자동 다운로드하지 않는다.
+공개 설치본이 사용하는 [audio.cpp v0.9.9](https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.9) Windows x64 CPU C API 아카이브의 SHA-256은 `c840d7ec02983597be12f9362af2d3552f7353795788d3b5504f2059496e7fe8`였다. worker는 x64 MSVC/CMake로 빌드하며 의존 DLL을 로컬에 함께 설치한다. 개발본의 Q8 모델 식별자는 `qwen3-asr-0.6b-q8_0.gguf` (1,151,279,968 bytes, SHA-256 `5c53bbb9a6b2ade85c16c290c560658ca18b78a23c323378528f1f945683fcbe`)이다. 공식 [audio.cpp GGUF Q8 모델](https://huggingface.co/audio-cpp/audio.cpp-gguf/tree/0dc9c9307387635eb7731ae879671026c6994824/Qwen3-ASR-0.6B-GGUF)과 해시가 일치하며, 모델별 원본 라이선스는 Apache-2.0이다. 원문은 [third-party/optional-stt](../third-party/optional-stt)에 있다.
 
-호환 worker를 사용자가 직접 확보한 경우에만 다음 계약으로 호출할 수 있다.
+Windows x64의 선택 설치:
+
+```powershell
+python scripts/setup.py --backend sqlite --stt qwen --stt-download --stt-demo
+```
+
+Qwen 모델은 Q8 단일 모델이며 `--stt-model q8`을 명시해도 된다. 출력된 경로를 사용해 직접 호출한다.
 
 ```powershell
 & '.\target\setup\sqlite\scene-stream.exe' assist `
@@ -87,13 +102,19 @@ Worker 계약: `worker asr MODEL LANG`, stdin은 16 kHz mono PCM16 raw samples, 
 - 시험에 사용한 압축 해제 모델 `ko.tzf` SHA-256: `e35c44fd5da9f41daed7a7a2f18ef5cf3c00946a828de698258a28dce367dc4b`
 - 시험 VAD `silero_vad.onnx` SHA-256: `f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31`
 
-위는 시험 대상의 식별 정보이지 재배포 권리 인증이 아니다. 모델·VAD·소스의 원문 라이선스를 각각 확인한 후 외부 설치/체크섬 검증과 adapter 연결을 구현해야 한다. 현재 setup.py에 `--stt` 옵션은 없으며 TinyASR을 직접 선택할 수 없다.
+소스와 모델의 고정 원문 라이선스가 모두 GPL-3.0임을 확인했다. Apache-2.0 코어에 통합 재배포한다는 의미로 해석하지 않고 독립 외부 어댑터의 배포·권리 검토를 별도로 진행한다. VAD 라이선스와 포팅 검증도 남아 있어 현재 setup.py의 `--stt` 선택에는 TinyASR이 없다.
 
-## 3. 이전 개발본의 실제 시험 결과
+## 3. 공개 설치본 실측
+
+Whisper tiny/base/small × Windows AMD64, macOS ARM64, Linux x86_64 Debian(WSL2)의 9개 조합과 Windows Qwen Q8 1개 조합이 실제 설치 및 영어 음성 전사, Rust 입력과 세션 정상 종료를 통과했다. Base는 다운로드 없는 오프라인 재사용도 세 OS에서 재검증했다.
+
+[공개 설치 실측 원장](stt-install-verification.json)에 원본 revision, 직접 전사·Rust 입력 시간, 환경, 실패/복구, 별도 한국어 검증 범위를 기록했다. 테스트 입력은 동일한 업스트림 JFK 샘플을 10초로 절단한 것이며 영어 기준 구절을 독립적으로 검사한다. 명령 실행 권한은 부여하지 않는다. 추가로 Windows 및 Linux에서 동일 clean 한국어 6개(115자) Whisper Base CER 7.83%, Windows Qwen Q8 CER 0/115(0%, 중앙 2,883.23 ms), macOS 한국어 합성 문장 1개 정규화 일치 및 읽기 전용 scene.stats 과업 1건 verified를 확인했다.
+
+## 4. 이전 개발본의 실제 시험 결과
 
 CER은 기준 문장 대비 정규화 문자 편집 거리 비율(낮을수록 좋음), 의도 성공은 예상 과업 계획과의 일치율이다. 서로 다른 시험의 시간·메모리는 직접 합산하거나 순위를 확정하지 않는다.
 
-### 3.1 Windows: TinyASR 한국어 (FS-73)
+### 4.1 Windows: TinyASR 한국어 (FS-73)
 
 한국어 합성 음성 6종 × clean/20/10/0 dB 조건 = 24개. 파일 모드 및 디지털 라이브 리플레이(물리 마이크 아님). 1·2스레드 TinyASR 시험(R2), 동일 입력 Whisper 재실행(R3), 의도 판정 보정 후 재검증(R4)의 기록이다.
 
@@ -109,7 +130,7 @@ TinyASR 메모리는 완료 시 최대 관측 RSS, Whisper는 시험 로그의 �
 
 R1은 UTF-8 BOM 처리 오류로 실패했다. R3의 초기 Whisper 의도 평가 파싱 오류는 R4에서 수정해 총 120회 전사(각 경로 24회)를 확인했다. 초기 잘못된 의도 판정값을 성능 수치로 사용하지 않았다.
 
-### 3.2 Windows: Qwen3-ASR / Whisper (합성 한국어 6개)
+### 4.2 Windows: Qwen3-ASR / Whisper (합성 한국어 6개)
 
 | 엔진 | 정규화 CER | 중앙 시간 | 최대 RSS |
 | --- | ---: | ---: | ---: |
@@ -118,7 +139,7 @@ R1은 UTF-8 BOM 처리 오류로 실패했다. R3의 초기 Whisper 의도 평�
 
 이 시험에서 Qwen은 약 6.92배 빠르지만 RSS는 약 2.28배 높았다. 숫자 표기 차이가 CER에 포함된다. 표본이 매우 작으며 일반 한국어 발화의 정확도 보장이 아니다. 저메모리 상황에서 GGML 할당 실패도 관찰됐다. FS-75의 해당 체크포인트 그래프 아레나 조정 시험에서 7쌍 출력은 동일했고 최대 프로세스 커밋은 2,638.10 → 2,189.29 MiB(약 -17%)였지만 RSS는 거의 동일했다.
 
-### 3.3 macOS M1: whisper.cpp v1.9.6 (Metal, 4 threads, warm)
+### 4.3 macOS M1: whisper.cpp v1.9.6 (Metal, 4 threads, warm)
 
 12개 합성 한국어 WAV(두 음색, 8개 긍정 / 4개 부정 조건), 모델 초기화 후 인식. 시간과 RSS는 해당 시험의 기록이다.
 
@@ -133,9 +154,9 @@ R1은 UTF-8 BOM 처리 오류로 실패했다. R3의 초기 Whisper 의도 평�
 
 모델 상주 반복 시험(60.28초, 동일 입력 재사용): 489회 중 알려진 명령 367/367, 무음 122/122, p50 144.25 ms, p95 154.59 ms, 샘플링 최대 RSS 323,312 KiB. 반복 안정성 시험이지 새 발화 다양성 시험은 아니다.
 
-## 4. 권장 운영 및 남은 작업
+## 5. 권장 운영 및 남은 작업
 
-- **기본값:** STT 없이도 코어 설치·실행 가능. STT는 명시적 opt-in으로 유지.
+- **기본값:** STT 없이도 코어 설치·실행 가능. STT는 명시적 opt-in으로 유지. `--stt whisper` 또는 Windows `--stt qwen` 선택 후 다운로드는 별도 승인 옵션으로 제공.
 - **경량 후보:** 한국어 Windows 파일 입력 TinyASR. 라이브 최종 지연 및 물리 마이크 품질 개선이 선행되어야 한다.
 - **호환성 후보:** Whisper. macOS에서는 base + 제한적 어휘 힌트가 시험상 유용했으나 과업별 재검증이 필요하다.
 - **품질/메모리 절충 후보:** Qwen3-ASR. 메모리 여유와 모델 권리를 확인 후 선택.
@@ -145,14 +166,14 @@ R1은 UTF-8 BOM 처리 오류로 실패했다. R3의 초기 Whisper 의도 평�
 | --- | --- |
 | 공개 Rust 입력 계약 | 소스 확인 |
 | 과거 Windows/macOS 합성음성 시험 | 개발본 실측 확인 |
-| STT 전용 설치 선택 및 모델 다운로드 검증 | 미구현 |
+| STT 전용 설치 선택 및 모델 다운로드 검증 | Whisper 3 OS × 3 모델, Qwen Windows x64 Q8 통과 |
 | TinyASR worker 공개 이관 / 통합 회귀 | 미완료 |
-| Linux STT 실측 | 미확인 |
+| Linux STT 실측 | Debian WSL2 네이티브 CPU 전사 및 Rust 연결 통과; bare metal 미검증 |
 | 물리 마이크·사람 발화·환경별 장시간 검증 | 미완료 |
-| 원문 라이선스·모델 출처·재배포 범위 | 개별 확인 후 승인 필요 |
+| 원문 라이선스·모델 출처·재배포 범위 | Whisper MIT, Qwen/audio.cpp Apache-2.0 원문 및 출처 확인; TinyASR GPL-3.0 별도 검토 |
 | 익명 합성 평가 자료/측정 원장 공개 | 미포함 |
 | OpenAI 실제 모델 토큰·비용·성공률 A/B | 이 문서에서는 미검증, STT 지표와 별개 |
 
-현재 수치는 개발본에서 실제 실행한 기록을 재확인한 역사적 결과이며, 원본 로그/시험 입력은 이 공개본에 포함되지 않아 독립 재현이 아직 불가능하다. 공개 adapter의 clean-install 시험(Windows/macOS/Linux), 같은 평가 입력 및 독립 채점기, 해당 버전과 자원 측정 방법을 공개해야 재현 가능한 릴리스 증거가 된다. 원본 사용자의 음성, 비공개 로그, 내부 구성, 외부 모델 바이너리는 그대로 공개하지 않는다.
+4절은 이전 개발본의 역사적 결과이며 원본 로그/시험 입력 미포함으로 독립 재현이 아직 불가능하다. 3절의 공개 설치 smoke는 `--stt-demo`로 재현 가능하며, 한국어 과거 평가 입력·장시간 실측 및 실제 마이크 검증 자료 공개는 남아 있다. 원본 사용자의 음성, 비공개 로그, 내부 구성, 외부 모델 바이너리는 그대로 공개하지 않는다.
 
 프로젝트 소스는 Apache-2.0이며 외부 라이브러리·모델은 해당 라이선스가 우선한다. [공개 범위](scope.md) · [검증 범위](verification.md) · [외부 의존성](../third-party/README.md).

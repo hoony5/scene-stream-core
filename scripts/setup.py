@@ -8,6 +8,9 @@ import shutil
 import subprocess
 import tempfile
 
+import stt_setup
+import qwen_setup
+
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = "1 1,0,1,0,0,0,100,80 2,1,2,0,10,10,20,20\nP 1 2,1,2,0,30,10,20,20\n"
 
@@ -52,10 +55,20 @@ def main():
     parser.add_argument("--backend", choices=("sqlite", "postgres"), default="sqlite")
     parser.add_argument("--demo", action="store_true", help="run a write/read demo; PG requires an explicitly authorized disposable database")
     parser.add_argument("--target-dir", type=Path, default=ROOT / "target", help="build and install directory (default: repository target)")
-    parser.add_argument("--engine", type=Path, help="verify an existing binary instead of building; requires --demo")
+    parser.add_argument("--engine", type=Path, help="verify an existing binary instead of building; requires --demo or --stt-demo")
+    parser.add_argument("--stt", choices=("none", "whisper", "qwen"), default="none", help="optional local STT (default: no model or download)")
+    parser.add_argument("--stt-model", choices=(*stt_setup.MODELS, "q8"), default=None)
+    parser.add_argument("--stt-download", action="store_true", help="explicitly permit pinned STT artifact downloads")
+    parser.add_argument("--stt-demo", action="store_true", help="execute real Whisper and Rust assist using upstream sample")
     args = parser.parse_args()
-    if args.engine and not args.demo:
-        parser.error("--engine requires --demo")
+    if args.stt == "none" and (args.stt_download or args.stt_demo or args.stt_model is not None):
+        parser.error("STT options require --stt whisper or --stt qwen")
+    if args.stt == "whisper" and args.stt_model == "q8":
+        parser.error("Whisper models: tiny, base, small")
+    if args.stt == "qwen" and args.stt_model not in (None, "q8"):
+        parser.error("Qwen model: q8")
+    if args.engine and not (args.demo or args.stt_demo):
+        parser.error("--engine requires --demo or --stt-demo")
     if args.demo and args.backend == "postgres" and not os.environ.get("SCENE_PG_DSN"):
         parser.error("SCENE_PG_DSN is required for the PostgreSQL demo")
     if args.engine:
@@ -78,6 +91,12 @@ def main():
         print(f"Installed locally: {engine}")
     if args.demo:
         print(json.dumps(smoke(engine, args.backend), sort_keys=True))
+    if args.stt != "none":
+        receipt = (stt_setup.provision(args.target_dir, args.stt_model or "base", args.stt_download)
+                   if args.stt == "whisper" else qwen_setup.provision(args.target_dir, args.stt_download))
+        print(json.dumps(receipt, sort_keys=True))
+        if args.stt_demo:
+            print(json.dumps(stt_setup.demo(engine, receipt), sort_keys=True))
 
 
 if __name__ == "__main__":

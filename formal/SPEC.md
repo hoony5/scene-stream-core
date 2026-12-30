@@ -942,3 +942,27 @@ window. Coalesce references that share the same parent. If references
 disagree on their parent and both are leaves, omit that control from the
 snapshot and its action index. Any other repeat rejects the snapshot. Every
 encounter counts toward the traversal cap.
+## FS-119 — explicit pinned optional STT provisioning
+
+The default setup remains offline core-only. `--stt whisper` selects a local CPU
+worker and one allowlisted multilingual model; `--stt qwen` selects the Windows
+x64 CPU Q8 worker using FS-74 and the exact audio.cpp v0.9.9 C ABI archive. Only `--stt-download` authorizes
+network retrieval of fixed URLs, exact sizes and SHA-256 digests. No implicit
+model fallback, microphone capture, PATH change, system installation, elevation,
+or remote inference. Reject missing, corrupt or oversize artifacts; preserve
+existing corrupt cache for diagnosis rather than overwriting. Stage downloads
+and native builds in private job directories; only verified completed artifacts
+and locally built executable receipts become visible. Archive entries must be
+regular files/directories under the pinned prefix with bounded expansion, no
+links or path traversal. The native build uses the existing CMake and compiler;
+local build hash verification is not a cross-host reproducible-binary guarantee.
+A demo independently checks a known English phrase in the upstream sample and
+executes the actual Rust WAV ingress and clean session closure with no action
+permissions. This is a smoke test, not a Korean accuracy or microphone benchmark.
+Separate model and adapter licenses apply; no third-party source, weights or
+executables are redistributed in the source package.
+
+The optional Qwen installer verifies its pinned ZIP (regular entries only,
+bounded expansion), model and license artifacts, locally compiles the project
+worker with MSVC and stages DLLs together; the receipt checks the worker,
+local DLLs and worker source digest before reuse. Qwen rejects other platforms.

@@ -4,11 +4,57 @@
 
 - [한국어 STT 이관·설치 가이드 및 실제 성능 검증 기록](docs/stt-migration.ko.md) — TinyASR, Whisper, Qwen3-ASR의 한국어 문자 오류율·과업 성공률·지연·메모리와 현재 공개 설치 범위.
 - 기본 코어 설치: `python scripts/setup.py --backend sqlite --demo` (Rust 의존성 선확보 필요). PostgreSQL은 선택 설치입니다.
-- STT 네이티브 어댑터/모델은 별도 이관 대상이며 공개 기본 패키지에 포함되어 있지 않습니다.
+- STT는 기본 비활성화. Whisper(Mac/Linux/Windows)와 Qwen(Windows x64)을 선택 설치할 수 있으며 모델·외부 바이너리는 저장소에 포함하지 않습니다.
 
 ## 한국어 음성 인식(STT) 실측 및 권장 구성
 
-STT는 선택 기능입니다. 기본 설치는 마이크·모델·API 키 없이 실행되며, 아래 수치는 **이전 개발본의 실제 합성음성 시험 결과**입니다. 공개 설치본에서 재실행한 결과는 아닙니다.
+### 선택 설치 · Whisper (기본 STT: 없음)
+
+Rust/Cargo, Python 3.10+, C/C++ 컴파일러, CMake 및 해당 빌드 도구(Windows MSVC, Unix Make/Ninja)가 필요합니다. x86-64 시험 환경은 AVX2 지원 CPU입니다.
+
+```sh
+cargo fetch --locked
+python scripts/setup.py --backend sqlite --stt whisper --stt-model base --stt-download --demo --stt-demo
+```
+
+- `--stt-model tiny|base|small`: 다국어 Whisper 모델 선택(기본 base). `--stt-download`는 해시 및 크기가 고정된 소스·모델·라이선스 다운로드를 명시적으로 허용합니다.
+- 다운로드가 끝나면 동일 명령에서 `--stt-download`를 빼고 오프라인 재사용할 수 있습니다. `--target-dir PATH`로 저장 위치를 선택할 수 있으며 운영체제 전역 설치/PATH 수정은 하지 않습니다.
+- `--stt-demo`: 10초 영어 음성 샘플의 예상 구절 확인과 실제 Rust `assist` 입력/종료 검사. 한국어 실제 시험은 별도 표에 기록합니다.
+- 설치 출력의 `executable`과 `model_path`를 기존 `assist --wav ... --whisper ... --model ... --lang ko`에 전달하면 됩니다. 자세한 명령 및 Linux 빌드 사전조건은 [설치 가이드](docs/stt-migration.ko.md)에 있습니다.
+
+
+Windows x64 Qwen3-ASR 0.6B Q8 (약 1.15 GB, MSVC/CMake 필요):
+
+```powershell
+python scripts/setup.py --backend sqlite --stt qwen --stt-download --stt-demo
+```
+
+Qwen은 Windows 전용이며 `--stt-model q8`은 선택적으로 명시할 수 있습니다. TinyASR GPL-3.0 소스·모델은 외부 분리 및 권리 검토 전까지 자동 설치하지 않습니다.
+
+### 공개 설치본 실측 (2026-12-30)
+
+공식 10초 영어 샘플의 예상 구절, 실제 네이티브 전사와 Rust WAV 입력 및 정상 세션 종료를 확인했습니다. 동일 입력, CPU 4스레드, 각 경로 1회 실행(모델 로드 포함). 장비별 성능 순위나 p95 지표가 아닙니다.
+
+| 환경 | STT 모델 | 직접 전사 ms | Rust 입력 ms | 결과 |
+| --- | --- | ---: | ---: | --- |
+| Windows AMD64 | tiny | 918.58 | 891.22 | 통과 |
+| Windows AMD64 | base | 1695.73 | 1766.19 | 통과 |
+| Windows AMD64 | small | 5417.87 | 5131.05 | 통과 |
+| macOS ARM64 | tiny | 2023.45 | 1758.70 | 통과 |
+| macOS ARM64 | base | 9044.89 | 7216.49 | 통과 |
+| macOS ARM64 | small | 14341.87 | 14576.55 | 통과 |
+| Linux x86_64 Debian WSL2 | tiny | 833.96 | 846.10 | 통과 |
+| Linux x86_64 Debian WSL2 | base | 1744.22 | 1572.90 | 통과 |
+| Linux x86_64 Debian WSL2 | small | 4633.03 | 4608.83 | 통과 |
+| Windows AMD64 | Qwen3-ASR Q8 | 6331.04 | 5743.99 | 통과 |
+
+한국어 별도 검증: 동일한 기존 합성 발화 6개(clean, 115자)에서 Whisper Base Windows·Linux 모두 CER **9/115 = 7.83%**(중앙 1,374.77 / 1,341.13 ms), Windows Qwen Q8은 **0/115 = 0%**(중앙 2,883.23 ms)를 기록했습니다. Qwen은 작은 표본에서 더 정확했지만 Windows Base보다 약 2.10배 느렸으며 일반 발화 정확도 보장은 아닙니다. macOS는 다른 합성 문장 1개에서 정규화 일치, 별도 “화면 상태 알려줘” 읽기 과업이 실제 `verified` 처리되었습니다. 물리 마이크·사람 발화 평가는 아닙니다.
+
+[공개 설치 실측 원장](docs/stt-install-verification.json) · [설치 및 이전 개발본의 상세 정확도/메모리 시험](docs/stt-migration.ko.md)
+
+### 이전 개발본 시험 (참고)
+
+아래 수치는 이전 개발본의 실제 합성음성 시험입니다. 공개 설치본의 CPU cold-start 시험과 측정 경계가 다릅니다.
 
 ### Windows · 경량 한국어 STT
 
@@ -42,12 +88,12 @@ TinyASR은 파일 입력의 정확도와 메모리 효율이 유망하나 Whispe
 | 사용 목적 | 권장 후보 | 현재 공개 상태 |
 | --- | --- | --- |
 | 음성 없이 화면/상태 처리 | Rust 코어 + SQLite 기본 | 설치 및 회귀 검증 완료 |
-| 범용 로컬 STT 연동 | Whisper CLI / resident | 호출 계약 포함, 외부 설치 필요 |
-| 경량 한국어 파일 입력 | TinyASR | 어댑터 이관·재검증 필요 |
+| 범용 로컬 STT 연동 | Whisper CLI / resident | Whisper CLI 선택 설치 3 OS 통과; resident는 별도 구성 |
+| 경량 한국어 파일 입력 | TinyASR | GPL-3.0 분리 검토·어댑터 이관 필요 |
 | macOS 과업 중심 음성 | Whisper Base + 어휘 힌트 | 과거 실측, 공개 통합 재검증 필요 |
-| 메모리 여유가 있는 한국어 입력 | Qwen3-ASR Q8 | worker·모델 별도 이관 필요 |
+| 메모리 여유가 있는 한국어 입력 | Qwen3-ASR Q8 | Windows Q8 선택 설치 및 실제 전사 통과 |
 
-권장 후보는 시험 범위 안에서의 선택이며 자동 다운로드나 기본 활성화를 의미하지 않습니다. 외부 구성의 라이선스 확인, 공개본 clean-install, Linux 및 실제 마이크 실측, 독립 재현용 데이터 공개는 남아 있습니다.
+권장 후보는 시험 범위 내 선택입니다. 다운로드는 명시적 opt-in이며 자동 활성화되지 않습니다. TinyASR 권리·어댑터 검토, Qwen 비Windows 통합, 물리 마이크 및 사람 발화 장시간 시험, 이전 한국어 평가 자료 공개는 남아 있습니다.
 
 [한국어 STT 설치·이관 가이드 / 전체 시험 결과 및 한계](docs/stt-migration.ko.md)
 
@@ -65,7 +111,7 @@ Observe changes, maintain a bounded current scene, and query durable metadata wi
 
 ## Scope
 
-This source distribution contains the Rust core, protocol fixtures, DB setup and paired transport benchmark. Native adapter implementations, private integration bridges, Tk prototype and historical Git objects are intentionally outside this distribution.
+This source distribution contains the Rust core, protocol fixtures, DB setup and paired transport benchmark. The optional project-owned Windows audio worker and pinned STT installers are included; other native adapter implementations, private integration bridges, third-party binaries/weights, Tk prototype and historical Git objects remain outside this distribution.
 
 ## Why Scene Stream?
 
@@ -86,7 +132,7 @@ flowchart LR
 
 ## Quick start
 
-Prerequisites: Rust/Cargo supporting edition 2024, a native C toolchain (MSVC on Windows), and Python 3.10+. Use the Python 3 command available on your platform (usually python3 on macOS/Linux and python on Windows). No GPU, account, microphone, database service or API key is required for the SQLite demo. Run from the repository root. On a fresh machine, explicitly fetch locked dependencies first (`cargo fetch --locked`); the setup script builds offline and never installs system software or downloads models.
+Prerequisites: Rust/Cargo supporting edition 2024, a native C toolchain (MSVC on Windows), and Python 3.10+. Use the Python 3 command available on your platform (usually python3 on macOS/Linux and python on Windows). No GPU, account, microphone, database service or API key is required for the SQLite demo. Run from the repository root. On a fresh machine, explicitly fetch locked dependencies first (`cargo fetch --locked`); the default setup builds offline. Optional STT artifacts are downloaded only when explicitly selected with `--stt-download`; setup never installs system software.
 
 ### 1. Choose a storage backend
 
@@ -157,7 +203,7 @@ These are exact ASCII metadata input bytes and local wall time, **not** measured
 | --- | --- |
 | Scene state, deltas and query engine | Rust implementation, executable contract tests |
 | SQLite / PostgreSQL recording | Same synthetic record/query smoke verified locally; separate performance limits |
-| Native screen & voice adapters | Not included in this distribution; optional interfaces only |
+| Native screen & voice adapters | Pinned optional Whisper (3 OS) and Qwen Windows worker installers; other native adapters are excluded |
 | Model/tool integration | Optional, explicitly authorized, advisory model decisions |
 | General desktop assistant | Development-stage; no claim of every-device readiness or sustained 120 FPS |
 

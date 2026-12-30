@@ -1,0 +1,185 @@
+{
+  "date": "2026-12-30",
+  "base_commit": "91ab36253d32da245fb6a7753214a291b171897c",
+  "scope": "Actual native CPU installation, pinned artifacts, known English phrase, Rust WAV ingress and session close; 10 second upstream JFK fixture, 4 threads. Single run per row, not repeated performance benchmark.",
+  "whisper": {
+    "source_rev": "96ec4d9823e9d0211944172da35f9f29134af990",
+    "model_rev": "5359861c739e955e79d9a303bcbc70fb988958b1",
+    "matrix": [
+      {
+        "platform": "Windows AMD64",
+        "model": "tiny",
+        "cli_ms": 918.58,
+        "assist_input_ms": 891.22,
+        "phrase_check": true,
+        "session_closed": true,
+        "result": "PASS"
+      },
+      {
+        "platform": "Windows AMD64",
+        "model": "base",
+        "cli_ms": 1695.73,
+        "assist_input_ms": 1766.19,
+        "phrase_check": true,
+        "session_closed": true,
+        "result": "PASS"
+      },
+      {
+        "platform": "Windows AMD64",
+        "model": "small",
+        "cli_ms": 5417.87,
+        "assist_input_ms": 5131.05,
+        "phrase_check": true,
+        "session_closed": true,
+        "result": "PASS"
+      },
+      {
+        "platform": "macOS ARM64",
+        "model": "tiny",
+        "cli_ms": 2023.45,
+        "assist_input_ms": 1758.7,
+        "phrase_check": true,
+        "session_closed": true,
+        "result": "PASS"
+      },
+      {
+        "platform": "macOS ARM64",
+        "model": "base",
+        "cli_ms": 9044.89,
+        "assist_input_ms": 7216.49,
+        "phrase_check": true,
+        "session_closed": true,
+        "result": "PASS"
+      },
+      {
+        "platform": "macOS ARM64",
+        "model": "small",
+        "cli_ms": 14341.87,
+        "assist_input_ms": 14576.55,
+        "phrase_check": true,
+        "session_closed": true,
+        "result": "PASS"
+      },
+      {
+        "platform": "Linux x86_64 Debian WSL2",
+        "model": "tiny",
+        "cli_ms": 833.96,
+        "assist_input_ms": 846.1,
+        "phrase_check": true,
+        "session_closed": true,
+        "result": "PASS"
+      },
+      {
+        "platform": "Linux x86_64 Debian WSL2",
+        "model": "base",
+        "cli_ms": 1744.22,
+        "assist_input_ms": 1572.9,
+        "phrase_check": true,
+        "session_closed": true,
+        "result": "PASS"
+      },
+      {
+        "platform": "Linux x86_64 Debian WSL2",
+        "model": "small",
+        "cli_ms": 4633.03,
+        "assist_input_ms": 4608.83,
+        "phrase_check": true,
+        "session_closed": true,
+        "result": "PASS"
+      }
+    ]
+  },
+  "qwen": {
+    "platform": "Windows AMD64",
+    "model": "q8",
+    "source": "audio.cpp v0.9.9 Windows x64 CPU portable C API",
+    "model_rev": "0dc9c9307387635eb7731ae879671026c6994824",
+    "model_sha256": "5c53bbb9a6b2ade85c16c290c560658ca18b78a23c323378528f1f945683fcbe",
+    "cli_ms": 6331.04,
+    "assist_input_ms": 5743.99,
+    "phrase_check": true,
+    "session_closed": true,
+    "result": "PASS"
+  },
+  "korean": {
+    "scope": "Six clean synthetic Korean fixtures from previous development test, exact PCM hashes checked; normalized alphanumeric Unicode Levenshtein; process start + model load + transcription. Original fixture audio not redistributed. macOS used a different one-sentence local TTS sample and separate command task.",
+    "whisper": [
+      {
+        "platform": "Windows AMD64",
+        "n": 6,
+        "errors": 9,
+        "reference_chars": 115,
+        "cer_pct": 7.8261,
+        "median_ms": 1374.77,
+        "rust_ingress": true
+      },
+      {
+        "platform": "Linux x86_64 Debian WSL2",
+        "n": 6,
+        "errors": 9,
+        "reference_chars": 115,
+        "cer_pct": 7.8261,
+        "median_ms": 1341.13,
+        "rust_ingress": true
+      },
+      {
+        "platform": "macOS ARM64",
+        "n": 1,
+        "normalized_exact": true,
+        "cli_ms": 6735.02,
+        "rust_ingress": true,
+        "scene_stats_task_verified": true,
+        "task_audio_ms": 1398,
+        "task_ingress_ms": 2754.168583
+      }
+    ],
+    "qwen": {
+      "platform": "Windows AMD64",
+      "n": 6,
+      "errors": 0,
+      "reference_chars": 115,
+      "cer_pct": 0,
+      "median_ms": 2883.23,
+      "rust_ingress": true
+    }
+  },
+  "install_failures": [
+    {
+      "platform": "Windows",
+      "reason": "Initial target volume D: full; clean build retried on independent J: volume.",
+      "result": "recovered"
+    },
+    {
+      "platform": "Linux",
+      "reason": "CMake and Make missing; local pinned CMake archive and Debian Make package extracted into isolated verification directory; no system-wide install.",
+      "result": "recovered"
+    }
+  ],
+  "boundaries": [
+    "No physical microphone or human speech accuracy claim",
+    "Linux tested in WSL2, not bare metal",
+    "No OpenAI API token/cost claim",
+    "TinyASR source and model GPL-3.0; separate distribution review, not installed by this setup",
+    "Qwen worker is Windows x64 only",
+    "Source-only release; external weights and binaries fetched under explicit user opt-in"
+  ],
+  "offline_reuse": {
+    "whisper_base": [
+      "Windows AMD64",
+      "macOS ARM64",
+      "Linux x86_64 Debian WSL2"
+    ],
+    "qwen_q8": [
+      "Windows AMD64"
+    ]
+  },
+  "unit_tests": {
+    "passed": 8,
+    "network": "mocked integrity boundary tests only"
+  },
+  "rust_mac": {
+    "fmt": "PASS",
+    "workspace_test": "PASS",
+    "clippy_all_targets": "PASS"
+  }
+}
