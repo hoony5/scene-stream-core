@@ -31,7 +31,7 @@ flowchart LR
 
 ## Quick start
 
-Prerequisites: Rust/Cargo supporting edition 2024, a native C toolchain (MSVC on Windows), and Python 3.10+. No GPU, account, microphone, database service or API key is required for the SQLite demo. Run from the repository root. On a fresh machine, explicitly fetch locked dependencies first (`cargo fetch --locked`); the setup script builds offline and never installs system software or downloads models.
+Prerequisites: Rust/Cargo supporting edition 2024, a native C toolchain (MSVC on Windows), and Python 3.10+. Use the Python 3 command available on your platform (usually python3 on macOS/Linux and python on Windows). No GPU, account, microphone, database service or API key is required for the SQLite demo. Run from the repository root. On a fresh machine, explicitly fetch locked dependencies first (`cargo fetch --locked`); the setup script builds offline and never installs system software or downloads models.
 
 ### 1. Choose a storage backend
 
@@ -73,6 +73,16 @@ $engine = '.\target\setup\sqlite\scene-stream.exe'
 ```
 
 On macOS/Linux use `printf '%s\n' '1 1,0,1,0,0,0,100,80 2,1,2,0,10,10,20,20' 'P 1 2,1,2,0,30,10,20,20' | target/setup/sqlite/scene-stream record target/demo.sqlite`. For PostgreSQL, use the PostgreSQL binary and replace the database argument with `pg:env`.
+
+## Verified platforms
+
+| Runtime | SQLite regression | PostgreSQL regression | Live PostgreSQL |
+| --- | ---: | ---: | --- |
+| Windows x86_64 (Rust 1.94.1) | 114 passed | 114 passed | Pass (19.0, initial core baseline) |
+| macOS ARM64 (Rust 1.100.1) | 119 passed | 119 passed | Pass (17.12) |
+| Linux x86_64 (Debian/WSL2, Rust 1.99.1) | 118 passed | 118 passed | Pass (19.0, isolated Linux container, Rust 1.100.0) |
+
+Zero failures in these runs. The PostgreSQL live test is excluded from the regular feature test count and run separately with an isolated database. Platform-specific test selection explains differing totals. See [verification scope and reproduction](docs/verification.md).
 
 ## Project status
 
