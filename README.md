@@ -1,12 +1,88 @@
-# Scene Stream
+# Scene Stream Core
 
-**컴퓨터 인지형 AI 어시스턴트를 위한 로컬 우선 Rust 씬·이벤트 엔진.** 화면 변화와 현재 상태를 증분 관리하고, SQLite 또는 PostgreSQL에 기록합니다.
+한국어 · [English](README.en.md)
 
-- [한국어 STT 이관·설치 가이드 및 실제 성능 검증 기록](docs/stt-migration.ko.md) — TinyASR, Whisper, Qwen3-ASR의 한국어 문자 오류율·과업 성공률·지연·메모리와 현재 공개 설치 범위.
-- [영어 STT 실측 / English speech benchmark](docs/stt-english.ko.md) — Windows Whisper Base: 16 clean synthetic en-US inputs, WER 0/94, CER 0/466, Rust ingress/session close 16/16; 단일 합성 음색, 일반 정확도 보장 아님.
-- [OpenAI 동일 과업 A/B 평가](docs/openai-eval.ko.md) — 실제 Rust recorder 12쌍 사전 검증, 희소 변경 시 요청 본문 54.13% 감소(바이트, 모델 토큰·비용·성공률 미측정).
-- 기본 코어 설치: `python scripts/setup.py --backend sqlite --demo` (Rust 의존성 선확보 필요). PostgreSQL은 선택 설치입니다.
-- STT는 기본 비활성화. Whisper(Mac/Linux/Windows)와 Qwen(Windows x64)을 선택 설치할 수 있으며 모델·외부 바이너리는 저장소에 포함하지 않습니다.
+**OpenAI Skydive와 같은 실시간 컴퓨터 인지 경험을 위한 무료·오픈소스 대안 코어.**
+
+Apache-2.0 로컬 우선 Rust 엔진입니다. 전체 화면 상태를 반복 전달하는 대신 변경된 픽셀 타일과 구조화된 씬 상태를 증분 처리하고, AI 에이전트가 필요한 상태를 조회하도록 설계했습니다. 코어는 무료이며 기본 SQLite 데모와 벤치마크는 계정·API 키 없이 동작합니다. 외부 모델·API 비용은 별도입니다.
+
+독립 프로젝트이며 OpenAI Skydive와 제휴하거나 기능 동등성·직접 성능 비교를 주장하지 않습니다. [Skydive 공식 소개](https://openai.com/index/meet-skydive/). 현재 공개본은 화면 입력 처리 코어와 검증 도구이며 전체 데스크톱 캡처·제어 제품은 아닙니다.
+
+## 핵심 가치
+
+- **증분 화면 및 상태 처리:** 실제 Rust 픽셀 타일 검출, 변경 씬 이벤트, bounded revision ring과 명시적 resync.
+- **비용 효율:** 변경 밀도가 낮을 때 전체 메타데이터 및 API 요청 본문 전송량 감소. API 토큰·청구액 절감은 아직 미측정.
+- **로컬 데이터 관리:** SQLite 기본, 기존 로컬 PostgreSQL 선택 사용. 스크린 원본은 씬/DB에 기록하지 않음.
+- **모델·권한 분리:** 관측은 실행 권한이 아니며 선택적 모델·음성 입력은 기본 비활성화.
+
+## 화면 처리 성능 · 실제 공개 Rust 경로
+
+Windows AMD64 release 빌드, 1440×900 BGRX(5,184,000 B), 64×64px 타일 345개(가장자리는 부분 타일). 조건별 워밍업 20프레임 후 600프레임, 총 3,000프레임. 각 선택 타일에서 픽셀 1개를 토글하는 합성 입력을 실제 `Canvas::observe`에 입력하여 예상 변경 수·revision·보존 픽셀을 매 프레임 독립 검사했습니다.
+
+| 변경 타일 / 345 | p50 (ms) | p95 (ms) | p99 (ms) | 검증 |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 0.149 | 0.352 | 0.654 | 600/600 |
+| 1 | 0.154 | 0.185 | 0.333 | 600/600 |
+| 3 | 0.155 | 0.282 | 0.531 | 600/600 |
+| 34 | 0.163 | 0.345 | 0.716 | 600/600 |
+| 345 | 0.220 | 0.297 | 0.530 | 600/600 |
+
+타이밍은 입력 준비와 검증을 제외한 픽셀 비교·씬 갱신 경로입니다. 물리 화면 캡처, 모델 추론, DB, GPU·네트워크, FPS 보장은 포함하지 않습니다. 공개 코어의 실제 연산 실측이지 실제 데스크톱 캡처 성능이 아닙니다.
+
+[실측 원장 및 전체 표본](docs/canvas-benchmark.json) · [재현 코드](examples/benchmark_canvas.rs)
+
+```sh
+cargo run --release --locked --features vision-native --example benchmark_canvas
+```
+
+## 전송량 및 비용 효율 검증
+
+동일 1,000개 노드, 60회 갱신, 밀도별 4쌍 Windows Rust + SQLite 실측. 24/24 실행이 독립 상태 및 이벤트 보존 검사를 통과했습니다.
+
+| 변경 밀도 | 전체 입력 | 증분 입력 | 입력 감소 | 전체/증분 중앙 시간 |
+| ---: | ---: | ---: | ---: | ---: |
+| 1% | 1,226,855 B | 32,556 B | 97.346% | 169.775 / 159.287 ms |
+| 10% | 1,260,095 B | 144,593 B | 88.525% | 314.403 / 307.764 ms |
+| 100% | 1,264,595 B | 1,264,715 B | -0.009% | 1,759.218 / 1,843.985 ms |
+
+OpenAI 동일 과업 사전 검증(12쌍, 실제 recorder 24/24):
+
+| 변경 밀도 | 전체 요청 본문 | 증분 요청 본문 | 감소 |
+| ---: | ---: | ---: | ---: |
+| 1% | 8,231 B | 3,776 B | 54.13% |
+| 10% | 8,235 B | 4,194 B | 49.07% |
+| 100% | 8,251 B | 8,255 B | -0.05% |
+
+각 밀도 4개 과업의 직렬화 JSON 본문 합계이며, 토큰·성공률·API 청구액은 미측정입니다. 실제 API 평가는 크레딧 접근 차단으로 완료 0/12쌍; 지원 후 동일 모델·과업·독립 채점 기준으로 검증할 계획입니다. 밀집 변경에서는 증분 이점이 사라질 수 있습니다.
+
+[메타데이터 원장](docs/transport-benchmark.json) · [OpenAI A/B 방법 및 한계](docs/openai-eval.ko.md)
+
+## 설치 및 실제 실행
+
+Rust/Cargo(edition 2024), Python 3.10+, 플랫폼 C 컴파일러가 필요합니다. 최초 잠금 의존성 다운로드 후 기본 설치는 오프라인입니다.
+
+```sh
+cargo fetch --locked
+python scripts/setup.py --backend sqlite --demo
+```
+
+PostgreSQL은 선택 사항: 별도 로컬 DB와 프로세스 환경의 `SCENE_PG_DSN` 필요. [DB 설치 및 연결 가이드](docs/storage.md) · [영문 전체 실행 예제](README.en.md#quick-start).
+
+![SQLite 및 PostgreSQL 실제 기록 및 조회 결과](docs/demo-results.svg)
+
+*Windows 합성 씬 두 배치의 실제 기록·조회 데이터에서 만든 결과 이미지. 물리 화면 캡처나 FPS 스크린샷은 아닙니다.*
+
+| 환경 | SQLite 회귀 | PostgreSQL 회귀 | 실제 로컬 PG |
+| --- | ---: | ---: | --- |
+| Windows x64 | 114 통과 | 114 통과 | 19.0 초기 코어 통과 |
+| macOS ARM64 | 119 통과 | 119 통과 | 17.12 통과 |
+| Linux x64 Debian/WSL2 | 118 통과 | 118 통과 | 19.0 격리 Linux 컨테이너 통과 |
+
+[검증 범위 및 재현](docs/verification.md) · [공개 범위](docs/scope.md) · [Apache-2.0](LICENSE) · [외부 라이선스](third-party/README.md)
+
+## 선택 기능: 음성 인식
+
+STT는 코어의 필수 의존성이 아닙니다. [한국어 실측 및 선택 설치](docs/stt-migration.ko.md), [영어 실측](docs/stt-english.ko.md). 아래 상세 기존 시험은 보존합니다.
 
 ## 한국어 음성 인식(STT) 실측 및 권장 구성
 
@@ -111,132 +187,3 @@ TinyASR은 파일 입력의 정확도와 메모리 효율이 유망하나 Whispe
 권장 후보는 시험 범위 내 선택입니다. 다운로드는 명시적 opt-in이며 자동 활성화되지 않습니다. TinyASR의 Silero VAD는 공식 v6.3 ONNX와 바이트 단위로 일치하며 MIT 원문을 별도 GPL 패키지에 보존했습니다. [VAD 출처·라이선스 검증](https://github.com/hoony5/scene-stream-tinyasr/blob/main/docs/vad-license.ko.md). TinyASR 라이브 연동, Qwen 비Windows 통합, 물리 마이크 및 사람 발화 장시간 시험, 이전 한국어 평가 자료 공개와 결합·재배포 범위의 법률 검토는 별도입니다.
 
 [한국어 STT 설치·이관 가이드 / 전체 시험 결과 및 한계](docs/stt-migration.ko.md)
-
-
----
-
-
-**A local-first scene and event engine for computer-aware assistants.**
-
-Observe changes, maintain a bounded current scene, and query durable metadata without sending every frame to a remote model.
-
-**English evaluation:** [Reproducible English STT benchmark](docs/stt-english.ko.md) — 16 clean synthetic en-US samples; 0/94 word errors, 0/466 character errors; 16/16 Rust WAV-ingress/session-close checks. Limited synthetic file-input scope, not general human-speech accuracy or OpenAI task success.
-
-![Actual recording and query results on SQLite and PostgreSQL](docs/demo-results.svg)
-
-*Recorded output from a synthetic two-batch scene on Windows; the PostgreSQL backend ran on an isolated local PostgreSQL 19.0 instance. This is a data-derived result graphic, not a desktop screenshot or a live-capture throughput benchmark.*
-
-## Scope
-
-This source distribution contains the Rust core, protocol fixtures, DB setup and paired transport benchmark. The optional project-owned Windows audio worker and pinned STT installers are included; other native adapter implementations, private integration bridges, third-party binaries/weights, Tk prototype and historical Git objects remain outside this distribution.
-
-## Why Scene Stream?
-
-- **Incremental state:** one Rust scene owner, bounded revision ring, explicit resynchronization on gaps.
-- **Local-first:** offline metadata recording and fixed, parameterized queries; SQLite bundled by default.
-- **Storage choice:** optional local PostgreSQL recording using the same projection and query contract.
-- **Explicit boundaries:** screen/audio/model adapters are opt-in. Observation is not execution authority.
-
-```mermaid
-flowchart LR
-  A[Scoped observation] --> B[Rust scene and delta ring]
-  B --> C[Fixed query and runtime API]
-  B --> D[Durable recording]
-  D --> E[(SQLite default)]
-  D --> F[(PostgreSQL optional)]
-  C --> G[Authorized assistant integration]
-```
-
-## Quick start
-
-Prerequisites: Rust/Cargo supporting edition 2024, a native C toolchain (MSVC on Windows), and Python 3.10+. Use the Python 3 command available on your platform (usually python3 on macOS/Linux and python on Windows). No GPU, account, microphone, database service or API key is required for the SQLite demo. Run from the repository root. On a fresh machine, explicitly fetch locked dependencies first (`cargo fetch --locked`); the default setup builds offline. Optional STT artifacts are downloaded only when explicitly selected with `--stt-download`; setup never installs system software.
-
-### 1. Choose a storage backend
-
-| | SQLite (default) | PostgreSQL (opt-in) |
-| --- | --- | --- |
-| Service | None; bundled SQLite | Existing local PostgreSQL instance |
-| Build | Default | `postgres-store` feature |
-| Recording location | Explicit SQLite path | `pg:env`, dedicated local DB |
-| Assistant lexicon/profile/queue | SQLite | Still SQLite |
-
-```sh
-python scripts/setup.py --backend sqlite --demo
-```
-
-This builds the locked Rust executable, installs a repo-local copy in `target/setup/sqlite/`, runs an isolated synthetic fixture and checks the recorded projection. It does not change PATH or start a service. Use `--target-dir PATH` to place all build and installation outputs on another volume.
-
-```sh
-python scripts/setup.py --backend postgres
-```
-
-For a PostgreSQL smoke test, provision a dedicated empty local database with a role permitted to create its own `scene_stream` schema. Supply `SCENE_PG_DSN` privately in the current process environment, never in source control, then explicitly request a write demo:
-
-```sh
-python scripts/setup.py --backend postgres --demo
-```
-
-See [database setup and connection examples](docs/storage.md), including an optional local Docker Compose PostgreSQL instance. The engine refuses non-loopback PostgreSQL endpoints; no migration, replication or remote TLS support is implied.
-
-### 2. Record and query
-
-The native executable is `target/setup/sqlite/scene-stream` (`.exe` on Windows). The text protocol below represents one synthetic root and one child, followed by a partial update of the child. It does not open or capture the desktop.
-
-```powershell
-$engine = '.\target\setup\sqlite\scene-stream.exe'
-@('1 1,0,1,0,0,0,100,80 2,1,2,0,10,10,20,20', 'P 1 2,1,2,0,30,10,20,20') | & $engine record target/demo.sqlite
-& $engine query target/demo.sqlite sessions 10
-# On a new demo database the first session is 1; use the returned ID otherwise.
-& $engine query target/demo.sqlite node 1 0000000000000002
-```
-
-On macOS/Linux use `printf '%s\n' '1 1,0,1,0,0,0,100,80 2,1,2,0,10,10,20,20' 'P 1 2,1,2,0,30,10,20,20' | target/setup/sqlite/scene-stream record target/demo.sqlite`. For PostgreSQL, use the PostgreSQL binary and replace the database argument with `pg:env`.
-
-## Verified platforms
-
-| Runtime | SQLite regression | PostgreSQL regression | Live PostgreSQL |
-| --- | ---: | ---: | --- |
-| Windows x86_64 (Rust 1.94.1) | 114 passed | 114 passed | Pass (19.0, initial core baseline) |
-| macOS ARM64 (Rust 1.100.1) | 119 passed | 119 passed | Pass (17.12) |
-| Linux x86_64 (Debian/WSL2, Rust 1.99.1) | 118 passed | 118 passed | Pass (19.0, isolated Linux container, Rust 1.100.0) |
-
-Zero failures in these runs. The PostgreSQL live test is excluded from the regular feature test count and run separately with an isolated database. Platform-specific test selection explains differing totals. See [verification scope and reproduction](docs/verification.md).
-
-## Project status
-
-### Paired metadata benchmark
-
-1,000 nodes, 60 updates after initialization, four paired runs per change density on the same Windows release binary. Both modes matched independent SQLite final-projection and event-conservation checks in all 24 runs. Timing includes process start, input parsing, recording, commit and clean close.
-
-| Changed per update | Full input | Patch input | Input reduction | Full / patch median wall time |
-| --- | ---: | ---: | ---: | ---: |
-| 1% (10 nodes) | 1,226,855 B | 32,556 B | 97.346% | 169.775 / 159.287 ms |
-| 10% (100 nodes) | 1,260,095 B | 144,593 B | 88.525% | 314.403 / 307.764 ms |
-| 100% (1,000 nodes) | 1,264,595 B | 1,264,715 B | -0.009% | 1,759.218 / 1,843.985 ms |
-
-These are exact ASCII metadata input bytes and local wall time, **not** measured image tokens, model accuracy, remote API costs or capture FPS. Dense updates provide no payload benefit and can be slower. [Raw paired results](docs/transport-benchmark.json) are available; reproduce using `python scripts/benchmark_transport.py PATH_TO_ENGINE --output NEW_RESULTS.json`.
-
-| Capability | Boundary |
-| --- | --- |
-| Scene state, deltas and query engine | Rust implementation, executable contract tests |
-| SQLite / PostgreSQL recording | Same synthetic record/query smoke verified locally; separate performance limits |
-| Native screen & voice adapters | Pinned optional Whisper (3 OS) and Qwen Windows worker installers; other native adapters are excluded |
-| Model/tool integration | Optional, explicitly authorized, advisory model decisions |
-| General desktop assistant | Development-stage; no claim of every-device readiness or sustained 120 FPS |
-
-## Development
-
-```sh
-cargo fmt --check
-cargo test --locked --workspace
-cargo test --locked --workspace --features postgres-store
-cargo clippy --locked --workspace --all-targets --features postgres-store -- -D warnings
-```
-
-The live PostgreSQL contract test is deliberately ignored by default; run it only against a disposable authorized local database. See [storage](docs/storage.md). Normative contracts are in [formal/SPEC.md](formal/SPEC.md); project rules are in [AGENTS.md](AGENTS.md).
-
-Read [contribution guidelines](CONTRIBUTING.md) before extending an adapter or changing a scene/storage contract.
-
-## Security and distribution
-
-Project-owned source is licensed under [Apache-2.0](LICENSE). Dependencies retain their original licenses; see [third-party notices](third-party/README.md). This is a source-only distribution: no dependency binaries, native adapters, SDKs or model weights are redistributed. Never publish private capture data, audio, credentials, personal logs, internal configuration or Git history without review. See [distribution scope](docs/scope.md).
