@@ -59,7 +59,7 @@ Speech is an opt-in input adapter, not the core dependency. [Korean installation
 
 ## Scope
 
-This source distribution contains the Rust core, protocol fixtures, DB setup and paired transport benchmark. The optional project-owned Windows audio worker and pinned STT installers are included; other native adapter implementations, private integration bridges, third-party binaries/weights, Tk prototype and historical Git objects remain outside this distribution.
+This source distribution contains the Rust core, protocol fixtures, DB setup and paired transport benchmark. The optional project-owned Windows audio worker and pinned STT installers are included; the imported standalone adapter source is described in the [distribution scope](docs/scope.md). Private integration state, third-party binaries and weights, and internal Git objects remain outside this distribution.
 
 ## Why Scene Stream?
 
@@ -77,6 +77,11 @@ flowchart LR
   D --> F[(PostgreSQL optional)]
   C --> G[Authorized assistant integration]
 ```
+
+## Standalone development
+
+The [standalone guide](docs/standalone.md) covers a clean installation, natural-language
+source generation and selected-window Windows reads using the engine and DSL in this repository.
 
 ## Quick start
 
@@ -158,4 +163,4 @@ Read [contribution guidelines](CONTRIBUTING.md) before extending an adapter or c
 
 ## Security and distribution
 
-Project-owned source is licensed under [Apache-2.0](LICENSE). Dependencies retain their original licenses; see [third-party notices](third-party/README.md). This is a source-only distribution: no dependency binaries, native screen capture adapters, SDKs or model weights are redistributed. Never publish private capture data, audio, credentials, personal logs, internal configuration or Git history without review. See [distribution scope](docs/scope.md).
+Core source is licensed under [Apache-2.0](LICENSE), and imported components retain their [MIT notice](docs/standalone-MIT.txt). Dependencies retain their licenses. See [third-party notices](third-party/README.md). The source distribution includes native adapter source and excludes dependency binaries, SDKs, and model weights. Never publish private capture data, audio, credentials, personal logs, internal configuration or Git history without review. See [distribution scope](docs/scope.md).

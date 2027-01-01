@@ -57,6 +57,11 @@ OpenAI 동일 과업 사전 검증(12쌍, 실제 recorder 24/24):
 
 [메타데이터 원장](docs/transport-benchmark.json) · [OpenAI A/B 방법 및 한계](docs/openai-eval.ko.md)
 
+## 독립 실행 및 코드 생성
+
+[독립 실행 안내](docs/standalone.md)에서 클린 설치, 자연어 코드 생성,
+Windows 창 지정 읽기를 시작할 수 있습니다. 기존 공개 엔진과 DSL을 사용합니다.
+
 ## 설치 및 실제 실행
 
 Rust/Cargo(edition 2024), Python 3.10+, 플랫폼 C 컴파일러가 필요합니다. 최초 잠금 의존성 다운로드 후 기본 설치는 오프라인입니다.

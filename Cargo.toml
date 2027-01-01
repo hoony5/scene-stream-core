@@ -5,7 +5,12 @@ edition = "2024"
 license = "Apache-2.0"
 [workspace]
 members = ["modules/scene-development-dsl"]
+exclude = ["native/mobile/bridge", "native/vision_bridge", "tools/development-kernel"]
 resolver = "3"
+
+[[example]]
+name = "benchmark_canvas"
+required-features = ["vision-native"]
 
 [dependencies]
 scene-development-dsl = { path = "modules/scene-development-dsl" }

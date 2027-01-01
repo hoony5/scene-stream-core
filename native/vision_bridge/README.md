@@ -1,0 +1,15 @@
+# Optional SkyWiggle native policy bridge
+
+This is an advisory single-digit keypad experiment, not a screen-capture replacement or a general UI grounding model. Rust loads the reviewed upstream C++ ABI via an explicitly supplied absolute path. The bridge owns a bounded asynchronous worker; its model never dispatches input.
+
+## Reproduce
+1. Explicitly acquire the files listed in upstream.json at the exact public Hugging Face revision into an ignored local directory (e.g. target/fs54/upstream); retain LICENSE and NOTICE. No model/code auto-download or runtime Python. Use a private Python environment with numpy, pillow and safetensors.
+2. Run `python examples/fs54_prepare.py target/fs54/upstream`. This verifies file digests before running the pinned packer and converts six fixture images into raw BGRX. No network. Generated FP32 payload: 1,000,916 bytes, SHA-256 86030cfb29b9144d5cee55aa37f0639ae71f7c313bb336da4aa129fc2396ba37.
+3. In the upstream directory, build with an installed compiler:
+   - Apple silicon: `clang++ -std=c++17 -O3 -ffast-math -Ibuild -dynamiclib -DACCELERATE_NEW_LAPACK native/sky.cpp -framework Accelerate -o build/sky.dylib`.
+   - Windows AVX2/FMA (clang++ in VS developer environment): `clang++ -std=c++17 -O3 -ffast-math -Ibuild -mavx2 -mfma -shared native/sky.cpp -Xlinker /EXPORT:sw_create -Xlinker /EXPORT:sw_step -Xlinker /EXPORT:sw_destroy -o build/sky.dll`.
+4. Native replay: `cargo run --release --features vision-native --example fs54_vision -- ABS_POLICY ABS_FRAME_DIR 60 delta 600`. Repeat with baseline and 120. Compare each outcome and independent keypad ground truth, not only policy equality.
+5. macOS live: `cargo build --release --manifest-path native/vision_bridge/Cargo.toml --target-dir target`; `swiftc -O -parse-as-library native/Capture.swift -o target/scene-capture`; `swiftc -O native/vision_bridge/Fixture.swift -o target/vision-fixture`. Run `python3 examples/fs54_live_capture.py target/scene-capture target/vision-fixture target/fs54/upstream/examples/frame4.png target/release/libscene_vision_bridge.dylib target/fs54/upstream/build/sky.dylib target/fs54/live --engine target/release/scene-stream` after building release engine. Existing screen-recording permission required.
+6. For own authorized selected Mac window, append `--capture-vision ABS_RUST_BRIDGE ABS_NATIVE_POLICY DIGIT` to the existing runtime --observe/--capture command, digit 0..9. Runtime returns only an unbound proposal with capture tile and revision. No screenshot persistence or click. Omit the option for default behavior. Windows live path is not released. The Windows native replay path has been measured separately; the WGC prototype remains in the local QA worktree only.
+
+The upstream license is Apache-2.0 per the model card; keep upstream notices with locally built libraries. The model was trained for the limited synthetic virtual-keypad interface, not tested on broad desktop tasks. Do not infer accuracy from its name or similarity to Skydive. General model development needs diverse independent object/action labels and a held-out real UI corpus before enabling broader routing.

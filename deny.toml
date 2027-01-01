@@ -1,0 +1,4 @@
+# License allowlist for the source distribution and its dependencies.
+[licenses]
+allow = ["MIT", "Apache-2.0", "Zlib", "ISC", "Unicode-3.0"]
+confidence-threshold = 0.8

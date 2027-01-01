@@ -1,0 +1,1 @@
+{"name":"sensor_summary","language":"javascript","metrics":[{"name":"alarms","steps":[{"op":"greater_than","value":40}],"reduce":"count"},{"name":"total","steps":[{"op":"add","value":-5}],"reduce":"sum"}],"examples":[{"input":[],"expected":{"alarms":0,"total":0}},{"input":[40,41,99],"expected":{"alarms":2,"total":165}}]}

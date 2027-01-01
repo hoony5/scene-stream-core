@@ -917,6 +917,63 @@ workflow examples and invalid inputs. Independent browser verification
 covers rendering, controls, terminal states, and reset. The bridge
 publishes the page into the approved artifact scope after Host ACK.
 
+## FS-116: model-free natural-language source generation in standalone mode
+
+The standalone launcher accepts one bounded UTF-8 line on standard input
+and a local installation prefix supplied by the operator. It initializes a
+temporary Scene lexicon and submits the text through the same native mission
+queue used by managed development. Only a single unbound, no-deploy
+registered development task supplies its typed blueprint to the standalone
+kernel in that prefix. Invalid, ambiguous or unsupported requests fail before
+any generation when the local planner cannot bind them. The kernel validates
+the blueprint and returns the interface, system plan and source on standard
+output. No generated code runs, and the result grants no execution, deployment
+or managed QA authority. No model or network provider is configured by this
+launcher. The typed kernel input remains available.
+
+### FS-116 candidate — registered local session
+
+The opt-in session owns one private workspace and reuses the Rust queue.
+A typed workflow refinement retains its parent mission, existing published
+artifacts, and eligible workflow runtime observations. An explicitly steered
+registered replacement is checked before changing the active mission. It
+requests cooperative cancellation and runs as an independent mission.
+The active task drains its worker at a safe point before accepting a new
+mission. A cancelled task has no published revision. Queued items persist in
+the Rust queue across reopen.
+
+Generated interface, plan and source are prepared inside a private staging
+directory. Before publishing them under the immutable mission ID, the session
+confirms the task's current cancellation checkpoint. Metrics, records, CLI
+workflows and Beacon Circuit report `verified` after registered local runtime
+observations. Browser UI, REST, PostgreSQL and PyPI default to `generated`
+and `execution_authorized: false`. Operators can select their runtime review
+explicitly at session start. UI review uses the configured Node runtime for
+the embedded workflow engine. REST review binds only to ephemeral loopback.
+PyPI performs only the registered public read requests. PostgreSQL requires a
+pinned reviewed adapter, an exact PostgreSQL 19 image and a passing isolated
+migration receipt. Stage review is bound to the same source bytes. Review
+failure prevents publication. Only an acknowledged CLI workflow review can
+supply observations for a later refinement.
+
+## FS-117: source checkout installation publication
+
+The source checkout installer accepts a new prefix under an existing writable
+directory. It builds both locked Rust CLIs into a staging prefix on the same
+filesystem and runs the installed engine and kernel smoke checks there. On
+Windows, compiler intermediates use a separate owned temporary directory.
+When set, CARGO_TARGET_DIR supplies its parent and must be outside the new
+installation prefix. Otherwise, the installer prefers a shorter available
+user temporary path on the same drive as the default temporary path.
+Cargo's output and errors are forwarded to the calling process. A build or
+smoke check failure leaves the requested prefix absent. Publication reserves the
+prefix exclusively, moves the Cargo metadata, then publishes the directory
+containing both binaries. On Windows, a move to an absent destination
+can briefly retry access or sharing errors before reporting failure.
+A competing installer that reaches the reserved prefix receives the same
+existing-prefix error. An existing prefix is preserved. A reported move failure
+rolls back entries moved by this installer.
+
 ## FS-115: selected Windows read-only observation
 
 The Windows commands adapter accepts an optional explicit native window handle

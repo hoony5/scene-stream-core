@@ -1,0 +1,22 @@
+// VS Code API contract fixture, not a live extension host.
+import {observeBuffers, observeSymbols} from "../native/code/observe.mjs";
+import assert from "node:assert/strict";
+const events=[], listeners=[];
+const uri = x => ({toString:()=>x});
+const folder={uri:uri("file:///fixture")};
+const doc={uri:uri("file:///fixture/a.py"),version:1,isDirty:false};
+const foreign={uri:uri("file:///other/b.py"),version:1,isDirty:false};
+const bind=f=>{listeners.push(f);return {dispose(){}}};
+const vscode={workspace:{textDocuments:[doc,foreign],getWorkspaceFolder:u=>u===doc.uri?folder:null,onDidOpenTextDocument:bind,onDidCloseTextDocument:bind,onDidChangeTextDocument:bind,onDidSaveTextDocument:bind},commands:{executeCommand:async()=>[{children:[{}]}]}};
+const handle=observeBuffers(vscode,folder,1,x=>events.push(x));
+assert.equal(events[0].changes.length,1);
+assert.equal(handle.resolve(1).documentVersion,1);
+doc.version=2;doc.isDirty=true;listeners[2]();
+assert.equal(events[1].changes[0].version,2);
+vscode.workspace.textDocuments=[foreign];listeners[1]();
+assert.equal(events[2].changes[0].remove,true);
+const symbols=await observeSymbols(vscode,folder,doc,1,x=>events.push(x));
+assert.ok(symbols.resolve(2));doc.version++;assert.equal(symbols.resolve(2),undefined);
+assert.deepEqual(events[3].changes.map(x=>x.parent),[null,1]);
+handle.dispose();
+console.log(JSON.stringify(events));

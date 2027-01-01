@@ -114,11 +114,44 @@ fn has_additional_clause(hint: &str, recognized: impl Fn(&str) -> bool) -> bool 
     })
 }
 
-fn unsupported_reduction(phrase: &str) -> bool {
-    matches!(
-        phrase,
-        "average" | "mean" | "median" | "min" | "max" | "sort" | "filter" | "multiply"
-    )
+fn contains_unsupported_reduction(phrase: &str) -> bool {
+    let mut words = phrase.split_ascii_whitespace();
+    let negated = matches!(
+        (words.next(), words.next()),
+        (Some("do"), Some("not")) | (Some("never"), _)
+    );
+    negated
+        || phrase.split_ascii_whitespace().any(|term| {
+            matches!(
+                term,
+                "average"
+                    | "mean"
+                    | "median"
+                    | "min"
+                    | "max"
+                    | "sort"
+                    | "filter"
+                    | "multiply"
+                    | "product"
+                    | "square"
+                    | "squares"
+                    | "squared"
+                    | "squaring"
+                    | "minimum"
+                    | "smallest"
+                    | "maximum"
+                    | "largest"
+                    | "range"
+                    | "remainder"
+                    | "modulo"
+                    | "modulus"
+                    | "distinct"
+                    | "unique"
+                    | "duplicate"
+                    | "duplicates"
+                    | "deduplicated"
+            )
+        })
 }
 
 pub(crate) fn reduction_slot(text: &str) -> Option<ReductionSlot<'_>> {
@@ -133,10 +166,8 @@ pub(crate) fn reduction_slot(text: &str) -> Option<ReductionSlot<'_>> {
         || hint.len() > 48
         || !hint.bytes().all(|b| b.is_ascii_lowercase() || b == b' ')
         || metric_reduction(hint).is_some()
-        || unsupported_reduction(hint)
-        || has_additional_clause(hint, |prefix| {
-            metric_reduction(prefix).is_some() || unsupported_reduction(prefix)
-        })
+        || contains_unsupported_reduction(hint)
+        || has_additional_clause(hint, |prefix| metric_reduction(prefix).is_some())
     {
         return None;
     }
@@ -464,6 +495,18 @@ mod tests {
             "create a python program to count and average values greater than 249",
             "create a python program to average and count values greater than 249",
             "create a python program to count without duplicates values greater than 249",
+            "create a python program to count distinct values greater than 0",
+            "create a python program to count unique values greater than 0",
+            "create a python program to sum distinct values greater than 0",
+            "create a python program to calculate the average of values greater than 0",
+            "create a python program to find the median of values greater than 0",
+            "create a python program to compute the product of values greater than 0",
+            "create a python program to sum after squaring the values greater than 0",
+            "create a python program to find the largest of the values greater than 0",
+            "create a python program to find the smallest of the values greater than 0",
+            "create a python program to find the range of the values greater than 0",
+            "create a python program to do not count values greater than 0",
+            "create a python program to find the remainder when totaling the values greater than 0",
         ] {
             assert!(semantic_slot(request).is_none(), "{request}");
         }

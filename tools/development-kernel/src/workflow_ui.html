@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Workflow</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 1rem/1.5 system-ui, sans-serif;
+    color: #182728;
+    background: #f2f5f3;
+    --accent: #145954;
+    --quiet: #415653;
+    --line: #cbd6d2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { max-inline-size: 880px; margin: auto; padding: clamp(16px, 6vw, 64px); }
+  header { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; margin-block-end: 32px; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(1.65rem, 4vw, 2.4rem); line-height: 1.1; font-weight: 660; }
+  h2 { margin-block-end: 16px; font-size: 1.05rem; }
+  .workspace { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); border: 1px solid var(--line); border-radius: 12px; background: #fff; overflow: hidden; }
+  section { padding: clamp(16px, 4vw, 32px); min-inline-size: 0; }
+  section + section { border-inline-start: 1px solid var(--line); }
+  #state { color: var(--accent); font-size: 1.65rem; line-height: 1.2; font-weight: 660; margin-block-end: 24px; }
+  #actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  button { font: inherit; font-weight: 620; min-block-size: 44px; padding: 8px 14px; border-radius: 7px; border: 1px solid var(--line); color: var(--accent); background: #fff; cursor: pointer; }
+  #actions button:first-child { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:hover:not(:disabled) { box-shadow: 0 0 0 1px var(--accent); }
+  button:disabled { color: var(--quiet); background: #f2f5f3; cursor: default; }
+  :focus-visible, #state:focus { outline: 3px solid #076797; outline-offset: 3px; }
+  #empty, #terminal { color: var(--quiet); }
+  ol { margin: 0; padding-inline-start: 24px; }
+  li + li { margin-block-start: 8px; }
+  @media (max-width: 560px) {
+    .workspace { grid-template-columns: minmax(0, 1fr); }
+    section + section { border-inline-start: 0; border-block-start: 1px solid var(--line); }
+  }
+</style>
+<body>
+<main>
+  <header>
+    <h1 id="title">Workflow</h1>
+    <button id="reset" type="button">Reset workflow</button>
+  </header>
+  <div class="workspace">
+    <section aria-labelledby="state-label">
+      <h2 id="state-label">Current state</h2>
+      <p id="state" role="status" tabindex="-1"></p>
+      <div id="actions"></div>
+      <p id="terminal" hidden></p>
+    </section>
+    <section aria-labelledby="history-label">
+      <h2 id="history-label">History</h2>
+      <p id="empty">No actions yet.</p>
+      <ol id="history"></ol>
+    </section>
+  </div>
+</main>
+<script id="workflow-engine">
+%%ENGINE%%
+</script>
+<script>
+  "use strict";
+  const label = (value) => {
+    const text = value.replaceAll("_", " ");
+    return text[0].toUpperCase() + text.slice(1);
+  };
+  const state = document.getElementById("state");
+  const actions = document.getElementById("actions");
+  const history = document.getElementById("history");
+  const reset = document.getElementById("reset");
+  const empty = document.getElementById("empty");
+  const terminal = document.getElementById("terminal");
+  const events = [];
+  const name = label("%%NAME%%");
+  document.title = name;
+  document.getElementById("title").textContent = name;
+
+  function render(moveFocus) {
+    const view = compute(events);
+    state.textContent = label(view.state);
+    const available = spec.transitions.filter((edge) => edge.from === view.state);
+    const capped = events.length === 128;
+    actions.replaceChildren();
+    for (const edge of capped ? [] : available) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label(edge.event);
+      button.addEventListener("click", () => {
+        events.push(edge.event);
+        render(true);
+      }, { once: true });
+      actions.append(button);
+    }
+    terminal.hidden = !capped && available.length !== 0;
+    terminal.textContent = capped ? "Action limit reached. Reset to start again." : "No further actions.";
+    history.replaceChildren(...events.map((event, index) => {
+      const item = document.createElement("li");
+      item.textContent = label(event) + " → " + label(view.trace[index]);
+      return item;
+    }));
+    empty.hidden = events.length !== 0;
+    reset.disabled = events.length === 0;
+    if (moveFocus) state.focus();
+  }
+  reset.addEventListener("click", () => {
+    events.length = 0;
+    render(true);
+  });
+  render(false);
+</script>
+</body>
+</html>

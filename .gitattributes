@@ -1,2 +1,12 @@
 third-party/** -text
 LICENSE -text
+
+# This TSV has a required third column; an empty value ends with a delimiter.
+config/work-cues.tsv whitespace=-blank-at-eol
+/tools/development-kernel/src/grid_game.py text eol=lf
+/tools/development-kernel/src/grid_game.cjs text eol=lf
+
+/tools/development-kernel/src/pypi_release.py text eol=lf
+/tools/development-kernel/src/development_rest_api.py text eol=lf
+/tools/development-kernel/src/workflow_ui.html text eol=lf
+docs/standalone-MIT.txt -text

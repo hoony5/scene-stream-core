@@ -1,0 +1,122 @@
+name	version	declared_license	registry	manifests
+async-trait	0.1.92	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+base64	0.23.1	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+bitflags	2.13.2	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,vision
+block-buffer	0.10.4	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	standalone
+block-buffer	0.12.2	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+bumpalo	3.20.4	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,vision
+byteorder	1.5.1	Unlicense OR MIT	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+bytes	1.12.2	MIT	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+cc	1.13.0	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,vision
+cfg-if	1.0.5	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,standalone,vision
+chacha20	0.10.2	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+cmov	0.5.4	Apache-2.0 OR MIT	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+const-oid	0.10.3	Apache-2.0 OR MIT	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+cpufeatures	0.2.17	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	standalone
+cpufeatures	0.3.2	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+crypto-common	0.1.7	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	standalone
+crypto-common	0.2.2	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+ctutils	0.4.9	Apache-2.0 OR MIT	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+digest	0.10.7	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	standalone
+digest	0.11.3	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+fallible-iterator	0.2.0	MIT/Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+fallible-iterator	0.3.0	MIT/Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,vision
+fallible-streaming-iterator	0.1.9	MIT/Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,vision
+find-msvc-tools	0.1.17	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,vision
+foldhash	0.2.0	Zlib	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,vision
+futures-channel	0.3.34	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+futures-core	0.3.34	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+futures-sink	0.3.34	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+futures-task	0.3.34	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+futures-util	0.3.34	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+generic-array	0.14.7	MIT	registry+https://github.com/rust-lang/crates.io-index	standalone
+getrandom	0.4.4	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+hashbrown	0.16.1	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,vision
+hashbrown	0.17.2	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,vision
+hashlink	0.12.3	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,vision
+hmac	0.13.0	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+hybrid-array	0.4.16	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+itoa	1.0.19	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,standalone,vision
+js-sys	0.3.105	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,vision
+js-sys	0.3.93	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+libc	0.2.191	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+libc	0.2.192	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	standalone
+libloading	0.8.9	ISC	registry+https://github.com/rust-lang/crates.io-index	scene-all-features,vision
+libmimalloc-sys	3.7.3	MIT	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,vision
+libredox	0.1.25	MIT	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+libsqlite3-sys	0.39.1	MIT	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,vision
+lock_api	0.4.14	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+log	0.4.35	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+md-5	0.11.0	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+memchr	2.8.4	Unlicense OR MIT	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,standalone,vision
+mimalloc	3.7.3	MIT	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,vision
+mio	1.2.5	MIT	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+objc2-core-foundation	0.3.2	Zlib OR Apache-2.0 OR MIT	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+objc2-system-configuration	0.3.2	Zlib OR Apache-2.0 OR MIT	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+once_cell	1.21.4	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,vision
+parking_lot	0.12.5	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+parking_lot_core	0.9.12	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+percent-encoding	2.3.2	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+phf	0.13.1	MIT	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+phf_shared	0.13.1	MIT	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+pin-project-lite	0.2.19	Apache-2.0 OR MIT	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+pkg-config	0.3.34	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,vision
+postgres	0.19.15	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+postgres-protocol	0.6.13	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+postgres-types	0.2.15	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+proc-macro2	1.0.107	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,standalone,vision
+quote	1.0.47	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,standalone,vision
+r-efi	7.2.0	MIT OR Apache-2.0 OR LGPL-2.1-or-later	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+rand	0.10.4	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+rand_core	0.10.1	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+redox_syscall	0.5.18	MIT	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+rsqlite-vfs	0.1.1	MIT	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,vision
+rusqlite	0.41.0	MIT	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,vision
+rustversion	1.0.23	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,vision
+scopeguard	1.2.0	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+serde	1.0.230	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,standalone,vision
+serde_core	1.0.230	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,standalone,vision
+serde_derive	1.0.230	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,standalone,vision
+serde_json	1.0.157	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,standalone,vision
+sha2	0.10.9	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	standalone
+sha2	0.11.3	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+shlex	2.0.1	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,vision
+siphasher	1.0.4	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+smallvec	1.16.6	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,vision
+socket2	0.6.5	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+sqlite-wasm-rs	0.5.5	MIT	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,vision
+stringprep	0.1.5	MIT/Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+syn	2.0.119	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+syn	3.0.10	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,vision
+syn	3.0.12	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	standalone
+thiserror	2.0.21	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,vision
+thiserror-impl	2.0.21	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,vision
+tinyvec	1.13.3	Zlib OR Apache-2.0 OR MIT	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+tokio	1.54.1	MIT	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+tokio-postgres	0.7.19	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+tokio-util	0.7.20	MIT	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+typenum	1.20.1	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features,standalone
+unicode-bidi	0.3.18	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+unicode-ident	1.0.27	(MIT OR Apache-2.0) AND Unicode-3.0	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,standalone,vision
+unicode-normalization	0.1.26	(MIT OR Apache-2.0) AND Unicode-3.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+unicode-properties	0.1.5	(MIT OR Apache-2.0) AND Unicode-3.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+vcpkg	0.2.15	MIT/Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,vision
+version_check	0.9.5	MIT/Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	standalone
+wasi	0.11.1+wasi-snapshot-preview1	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+wasi	0.14.7+wasi-0.2.4	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+wasip2	1.0.4+wasi-0.2.12	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+wasite	1.0.2	Apache-2.0 OR BSL-1.0 OR MIT	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+wasm-bindgen	0.2.116	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+wasm-bindgen	0.2.128	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,vision
+wasm-bindgen-macro	0.2.116	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+wasm-bindgen-macro	0.2.128	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,vision
+wasm-bindgen-macro-support	0.2.116	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+wasm-bindgen-macro-support	0.2.128	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,vision
+wasm-bindgen-shared	0.2.116	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+wasm-bindgen-shared	0.2.128	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	mobile,vision
+web-sys	0.3.93	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+whoami	2.1.3	Apache-2.0 OR BSL-1.0 OR MIT	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+windows-link	0.2.1	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features,vision
+windows-sys	0.61.2	MIT OR Apache-2.0	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+wit-bindgen	0.57.1	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	registry+https://github.com/rust-lang/crates.io-index	scene-all-features
+zmij	1.0.23	MIT	registry+https://github.com/rust-lang/crates.io-index	mobile,scene-all-features,standalone,vision
